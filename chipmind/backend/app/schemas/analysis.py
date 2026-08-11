@@ -1,0 +1,11 @@
+from pydantic import BaseModel
+
+
+class AnalysisRequest(BaseModel):
+    top_module: str
+
+
+class AnalysisResponse(BaseModel):
+    id: str
+    design_id: str
+    status: str
