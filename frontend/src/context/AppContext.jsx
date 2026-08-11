@@ -144,13 +144,24 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Handle Design Upload & Analysis Simulation
+  // Handle Design Ingestion & Analysis Workflow
   const handleUploadAndAnalyze = async (uploadData, onProgress) => {
     try {
-      addToast(`Initiating RTL Analysis for ${uploadData.designName}...`, 'info');
+      addToast(`Uploading design document for ${uploadData.designName}...`, 'info');
       
+      // 1. Upload Design File
       const uploadRes = await api.uploadDesign(uploadData);
       
+      // 2. Start Analysis
+      await api.startAnalysis({
+        designId: uploadRes.designId,
+        designName: uploadData.designName,
+        targetArea: uploadData.targetArea,
+        targetTiming: uploadData.targetTiming,
+        targetPower: uploadData.targetPower
+      });
+
+      // 3. Run Analysis Progress & Get Result
       const analysisRes = await api.runAnalysis({
         designId: uploadRes.designId,
         designName: uploadData.designName,
@@ -159,23 +170,27 @@ export function AppProvider({ children }) {
         targetPower: uploadData.targetPower
       }, onProgress);
 
+      const result = await api.getAnalysisResult(uploadRes.designId);
+
       // Create new project entry
+      const fileExt = uploadData.selectedFile ? uploadData.selectedFile.name.split('.').pop().toUpperCase() : 'RTL';
       const newProj = {
         id: uploadRes.designId,
         name: uploadData.designName,
         technology: uploadData.techNode || 'SkyWater 130nm',
         clockFreq: uploadData.clockFreq ? `${uploadData.clockFreq} MHz` : '250 MHz',
-        status: 'Optimizing'
+        status: 'Optimizing',
+        type: fileExt
       };
 
       setProjects(prev => [newProj, ...prev]);
       setSelectedProject(newProj);
-      addToast('Synthesis complete! New baseline design loaded.', 'success');
+      addToast(`Synthesis & Analysis completed for ${newProj.name}! Baseline design loaded.`, 'success');
 
       return analysisRes;
     } catch (err) {
       console.error('Upload analysis failed:', err);
-      addToast('RTL Analysis failed. Please check constraints.', 'error');
+      addToast('Design ingestion or analysis failed. Please check constraints.', 'error');
       throw err;
     }
   };
@@ -196,7 +211,11 @@ export function AppProvider({ children }) {
         addToast,
         removeToast,
         applyCurrentOptimization,
-        handleUploadAndAnalyze
+        handleUploadAndAnalyze,
+        uploadDesign: api.uploadDesign,
+        startAnalysis: api.startAnalysis,
+        getAnalysisResult: api.getAnalysisResult,
+        getOptimizationResult: api.getOptimizationResult
       }}
     >
       {children}

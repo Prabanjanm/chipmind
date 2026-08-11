@@ -6,6 +6,7 @@ import Badge from '../components/common/Badge';
 import {
   UploadCloud,
   FileCode,
+  FileText,
   CheckCircle2,
   AlertCircle,
   X,
@@ -39,20 +40,28 @@ export default function UploadDesign() {
   // Error state
   const [errors, setErrors] = useState({});
 
-  // Analysis Progress Modal Simulation
+  // Upload & Analysis Progress Modal State
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
-  const [stepMessage, setStepMessage] = useState('');
 
-  // Handle File Selection
+  // File Extension Extractor
+  const getFileExtension = (file) => {
+    if (!file) return '';
+    return file.name.split('.').pop().toLowerCase();
+  };
+
+  // Handle File Selection (Supports .v, .sv, .pdf)
   const handleFileChange = (file) => {
     if (!file) return;
 
-    const extension = file.name.split('.').pop().toLowerCase();
-    if (extension !== 'v' && extension !== 'sv') {
+    const extension = getFileExtension(file);
+    const validExtensions = ['v', 'sv', 'pdf'];
+
+    if (!validExtensions.includes(extension)) {
       setErrors(prev => ({
         ...prev,
-        file: 'Invalid file format. Please upload a Verilog (.v) or SystemVerilog (.sv) file.'
+        file: 'Invalid file format. Please upload a Verilog (.v), SystemVerilog (.sv), or PDF design document (.pdf).'
       }));
       return;
     }
@@ -73,14 +82,14 @@ export default function UploadDesign() {
     }
   };
 
-  // Validation
+  // Form Validation
   const validateForm = () => {
     const newErrors = {};
     if (!designName.trim()) {
-      newErrors.designName = 'Design name is required';
+      newErrors.designName = 'Design / Specification name is required';
     }
     if (!selectedFile) {
-      newErrors.file = 'An RTL source file (.v or .sv) is required';
+      newErrors.file = 'A design file (.pdf, .v, or .sv) is required';
     }
     if (!targetArea || isNaN(targetArea) || Number(targetArea) <= 0) {
       newErrors.targetArea = 'Valid positive area constraint (µm²) required';
@@ -96,19 +105,31 @@ export default function UploadDesign() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Submit and Simulate Analysis
+  // Submit and Run API Workflow
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!validateForm()) {
-      addToast('Please correct validation errors in the form', 'error');
+      addToast('Please correct validation errors before submitting', 'error');
       return;
     }
 
     setIsAnalyzing(true);
+    setUploadProgress(15);
     setCurrentStep(1);
 
     try {
+      // Simulate file upload progress steps
+      const progressInterval = setInterval(() => {
+        setUploadProgress(prev => {
+          if (prev >= 90) {
+            clearInterval(progressInterval);
+            return 95;
+          }
+          return prev + 25;
+        });
+      }, 300);
+
       await handleUploadAndAnalyze(
         {
           designName,
@@ -121,76 +142,84 @@ export default function UploadDesign() {
         },
         (stepNumber, stepName) => {
           setCurrentStep(stepNumber);
-          setStepMessage(stepName);
         }
       );
 
-      // Short delay before auto-navigating to Dashboard
+      clearInterval(progressInterval);
+      setUploadProgress(100);
+
+      // Short delay before auto-navigating to Optimization Studio
       setTimeout(() => {
         setIsAnalyzing(false);
-        navigate('/');
-      }, 500);
+        navigate('/optimization');
+      }, 600);
     } catch (err) {
       setIsAnalyzing(false);
+      addToast('Upload failed. Please check endpoint parameters.', 'error');
     }
   };
 
   const stepsList = [
-    { num: 1, name: 'RTL Syntax & Verilog AST Validation' },
-    { num: 2, name: 'Yosys Logic Synthesis & Technology Mapping' },
+    { num: 1, name: 'Design Document & AST Parsing' },
+    { num: 2, name: 'Yosys Logic Synthesis & Gate Mapping' },
     { num: 3, name: 'OpenROAD Static Timing Analysis (STA)' },
-    { num: 4, name: 'PPA Metric Extraction & Floorplan Generation' }
+    { num: 4, name: 'PPA Metric Extraction & Optimization Pre-computation' }
   ];
+
+  const fileExt = selectedFile ? getFileExtension(selectedFile).toUpperCase() : '';
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
-      {/* Header */}
+      {/* Page Header */}
       <div className="border-b border-slate-800/80 pb-4">
         <h1 className="text-2xl font-extrabold font-mono tracking-tight text-white flex items-center gap-2.5">
           <UploadCloud className="h-7 w-7 text-cyan-400" />
-          RTL Design Ingestion & Synthesis Studio
+          RTL & Design Document Ingestion Studio
         </h1>
         <p className="text-xs text-slate-400 font-mono mt-1">
-          Upload Verilog/SystemVerilog RTL modules and configure EDA synthesis target metrics
+          Upload Verilog (.v), SystemVerilog (.sv), or PDF Specification Documents (.pdf) for EDA PPA evaluation
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Step 1: Design Identity & File Upload */}
+        {/* Step 1: File Upload & Design Name */}
         <GlassCard className="space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
             <h3 className="font-mono text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <FileCode className="h-4 w-4 text-cyan-400" />
-              1. RTL Source Code & Module Name
+              1. Design Attachment & Module Identity
             </h3>
-            <Badge variant="cyan">Verilog / SystemVerilog</Badge>
+            <div className="flex items-center gap-1.5">
+              <Badge variant="cyan">.V / .SV</Badge>
+              <Badge variant="purple">.PDF Document</Badge>
+            </div>
           </div>
 
           {/* Design Name Field */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-mono text-slate-300">
-              Design / Top Module Name <span className="text-rose-400">*</span>
+          <div className="space-y-1.5 font-mono">
+            <label className="block text-xs text-slate-300">
+              Design / Specification Name <span className="text-rose-400">*</span>
             </label>
             <input
               type="text"
               value={designName}
               onChange={(e) => setDesignName(e.target.value)}
-              placeholder="e.g. riscv_alu_core.v"
-              className={`w-full rounded-xl border bg-slate-950 px-4 py-2.5 font-mono text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-colors ${
+              placeholder="e.g. riscv_alu_core_v2"
+              className={`w-full rounded-xl border bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-colors ${
                 errors.designName ? 'border-rose-500 focus:border-rose-400' : 'border-slate-800 focus:border-cyan-500'
               }`}
             />
             {errors.designName && (
-              <p className="text-xs text-rose-400 font-mono flex items-center gap-1">
+              <p className="text-xs text-rose-400 flex items-center gap-1">
                 <AlertCircle className="h-3.5 w-3.5" /> {errors.designName}
               </p>
             )}
           </div>
 
-          {/* RTL Drag & Drop Area */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-mono text-slate-300">
-              RTL File Attachment (.v, .sv) <span className="text-rose-400">*</span>
+          {/* Drag & Drop Area */}
+          <div className="space-y-1.5 font-mono">
+            <label className="block text-xs text-slate-300">
+              Select or Drop Design File <span className="text-rose-400">*</span>
             </label>
 
             {!selectedFile ? (
@@ -208,7 +237,7 @@ export default function UploadDesign() {
                 <input
                   type="file"
                   ref={fileInputRef}
-                  accept=".v,.sv"
+                  accept=".v,.sv,.pdf"
                   onChange={(e) => e.target.files && handleFileChange(e.target.files[0])}
                   className="hidden"
                 />
@@ -216,23 +245,27 @@ export default function UploadDesign() {
                   <UploadCloud className="h-6 w-6" />
                 </div>
                 <p className="font-mono text-sm font-bold text-slate-200">
-                  Drag & Drop RTL File here or <span className="text-cyan-400 underline">Browse</span>
+                  Drag & Drop <span className="text-cyan-400">PDF Document</span> or <span className="text-emerald-400">RTL File</span> here
                 </p>
                 <p className="text-xs font-mono text-slate-500 mt-1">
-                  Supports Verilog (.v) and SystemVerilog (.sv) up to 50MB
+                  Accepts .v, .sv, and .pdf documents up to 50MB
                 </p>
               </div>
             ) : (
-              /* Selected File Card */
+              /* Selected File Display Card */
               <div className="flex items-center justify-between rounded-xl border border-cyan-500/40 bg-slate-950/90 p-4 font-mono text-xs shadow-[0_0_15px_rgba(0,240,255,0.1)]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-950 text-cyan-400 border border-cyan-500/30 font-bold">
-                    .SV
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-lg font-bold border ${
+                    fileExt === 'PDF' 
+                      ? 'bg-purple-950 text-purple-400 border-purple-500/30' 
+                      : 'bg-cyan-950 text-cyan-400 border-cyan-500/30'
+                  }`}>
+                    {fileExt === 'PDF' ? <FileText className="h-5 w-5" /> : `.${fileExt}`}
                   </div>
                   <div>
                     <span className="font-bold text-white text-sm block">{selectedFile.name}</span>
                     <span className="text-slate-400 text-[11px]">
-                      {(selectedFile.size / 1024).toFixed(1)} KB • Validated RTL File
+                      {(selectedFile.size / 1024).toFixed(1)} KB • {fileExt} Specification File
                     </span>
                   </div>
                 </div>
@@ -248,14 +281,14 @@ export default function UploadDesign() {
             )}
 
             {errors.file && (
-              <p className="text-xs text-rose-400 font-mono flex items-center gap-1">
+              <p className="text-xs text-rose-400 flex items-center gap-1">
                 <AlertCircle className="h-3.5 w-3.5" /> {errors.file}
               </p>
             )}
           </div>
         </GlassCard>
 
-        {/* Step 2: Target Constraints */}
+        {/* Step 2: Synthesis Target Constraints */}
         <GlassCard className="space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
             <h3 className="font-mono text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -323,7 +356,7 @@ export default function UploadDesign() {
             </div>
           </div>
 
-          {/* Optional Technology Node & Frequency */}
+          {/* PDK and Clock Frequency */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono pt-2 border-t border-slate-900">
             <div className="space-y-1.5">
               <label className="block text-xs text-slate-400">Clock Frequency (MHz)</label>
@@ -349,7 +382,7 @@ export default function UploadDesign() {
           </div>
         </GlassCard>
 
-        {/* Submit Button */}
+        {/* Action Button */}
         <div className="flex justify-end pt-2">
           <button
             type="submit"
@@ -357,12 +390,12 @@ export default function UploadDesign() {
             className="flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-emerald-500 px-8 py-3 font-mono text-sm font-extrabold uppercase tracking-wider text-slate-950 hover:brightness-110 shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all cursor-pointer disabled:opacity-50"
           >
             <Play className="h-4 w-4 fill-slate-950" />
-            <span>Run Analysis</span>
+            <span>Upload & Run Analysis</span>
           </button>
         </div>
       </form>
 
-      {/* Analysis Progress Simulation Modal */}
+      {/* Upload Progress & Synthesis Modal */}
       {isAnalyzing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
           <GlassCard glowing className="max-w-md w-full space-y-6">
@@ -371,13 +404,27 @@ export default function UploadDesign() {
                 <Loader2 className="h-6 w-6 animate-spin" />
               </div>
               <div>
-                <h3 className="font-mono text-sm font-bold text-white">Simulating Synthesis Pipeline</h3>
+                <h3 className="font-mono text-sm font-bold text-white">Uploading & Analyzing Design</h3>
                 <p className="text-xs font-mono text-slate-400">Processing {designName}...</p>
               </div>
             </div>
 
-            {/* Steps List */}
-            <div className="space-y-3 font-mono text-xs">
+            {/* Progress Bar */}
+            <div className="space-y-1.5 font-mono">
+              <div className="flex justify-between text-xs">
+                <span className="text-slate-400">Upload Status</span>
+                <span className="text-cyan-400 font-bold">{uploadProgress}%</span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300"
+                  style={{ width: `${uploadProgress}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Ingestion Steps */}
+            <div className="space-y-2.5 font-mono text-xs">
               {stepsList.map((st) => {
                 const isDone = st.num < currentStep;
                 const isCurrent = st.num === currentStep;
@@ -410,7 +457,7 @@ export default function UploadDesign() {
             </div>
 
             <p className="text-[11px] font-mono text-slate-400 text-center animate-pulse">
-              Extracting PPA baseline metrics... Redirecting to Dashboard on completion.
+              Connecting to API service... Navigating to AI Optimization Studio on completion.
             </p>
           </GlassCard>
         </div>
