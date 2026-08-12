@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePipeline } from '../context/PipelineContext';
-import ChipCanvas from '../components/chip3d/ChipCanvas';
+import OpenRoad3DChipCanvas from '../components/chip3d/OpenRoad3DChipCanvas';
 import LayerControls from '../components/chip3d/LayerControls';
-import ModuleTooltip from '../components/chip3d/ModuleTooltip';
+import ChipInfoPanel from '../components/chip3d/ChipInfoPanel';
 import PPAMetrics from '../components/metrics/PPAMetrics';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
@@ -31,12 +31,14 @@ export default function Home() {
     setShowCriticalPath,
     showCongestion,
     setShowCongestion,
-    wireVisibility,
-    setWireVisibility,
     ppaMetrics,
     triggerPipelineSimulation,
     isSimulating
   } = usePipeline();
+
+  const [cameraPreset, setCameraPreset] = useState('ISOMETRIC');
+  const [resetTrigger, setResetTrigger] = useState(0);
+  const [visibleLayers, setVisibleLayers] = useState({ m1: true, m2: true, m3: true, via: true });
 
   return (
     <div className="space-y-6">
@@ -46,15 +48,15 @@ export default function Home() {
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-            AI-POWERED SEMICONDUCTOR DESIGN WORKSTATION
+            OPENROAD 3D PHYSICAL DESIGN WORKSTATION
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-sans tracking-tight leading-tight">
-            From RTL to an <span className="text-blue-600">optimized 3D chip</span>.
+            From Verilog RTL to <span className="text-blue-600">3D OpenROAD Physical Chip</span>.
           </h1>
 
           <p className="text-slate-600 text-sm font-sans leading-relaxed">
-            CHIPMIND AI continuously analyzes Verilog RTL, synthesizes gate-level netlists with Yosys, executes OpenROAD physical placement, parses DEF geometry into structured JSON, and constructs an interactive 3D WebGL chip model.
+            CHIPMIND AI continuously analyzes Verilog RTL, synthesizes gate-level netlists with Yosys/ABC, executes OpenROAD place & route physical implementation, and constructs a 3D physical WebGL chip rendering stacked metal layers (Met1–Met3), vertical vias, power grid rings, and 3D critical timing paths.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -107,13 +109,13 @@ export default function Home() {
       {/* Core PPA Metrics */}
       <PPAMetrics metrics={ppaMetrics} />
 
-      {/* 3D Semiconductor Chip Viewport Section */}
+      {/* Dashboard 3D Semiconductor Chip Viewport Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-slate-900 font-mono uppercase tracking-wider flex items-center gap-2">
               <Box className="w-4 h-4 text-blue-600" />
-              LIVE 3D SEMICONDUCTOR CHIP PREVIEW
+              3D OPENROAD PHYSICAL CHIP WORKSTATION
             </h3>
             <Button
               variant="outline"
@@ -131,52 +133,56 @@ export default function Home() {
             setShowCriticalPath={setShowCriticalPath}
             showCongestion={showCongestion}
             setShowCongestion={setShowCongestion}
-            wireVisibility={wireVisibility}
-            setWireVisibility={setWireVisibility}
+            cameraPreset={cameraPreset}
+            setCameraPreset={setCameraPreset}
+            visibleLayers={visibleLayers}
+            setVisibleLayers={setVisibleLayers}
+            onResetView={() => setResetTrigger((r) => r + 1)}
           />
 
-          <div className="h-[460px] rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm relative">
-            <ChipCanvas
+          <div className="h-[520px] rounded-xl border border-slate-200 bg-slate-950 overflow-hidden shadow-sm relative">
+            <OpenRoad3DChipCanvas
               chipData={chipData}
               selectedModule={selectedModule}
               onSelectModule={setSelectedModule}
               viewMode={viewMode}
               showCriticalPath={showCriticalPath}
               showCongestion={showCongestion}
-              wireVisibility={wireVisibility}
+              cameraPreset={cameraPreset}
+              resetTrigger={resetTrigger}
+              visibleLayers={visibleLayers}
             />
           </div>
         </div>
 
-        {/* Selected Module Inspector Panel */}
+        {/* Selected Object & OpenROAD CAD Info Inspector Side Panel */}
         <div className="space-y-4">
           <h3 className="text-xs font-bold text-slate-900 font-mono uppercase tracking-wider flex items-center gap-2">
             <Cpu className="w-4 h-4 text-blue-600" />
-            MODULE INSPECTOR
+            OPENROAD CAD INSPECTOR
           </h3>
 
-          <ModuleTooltip
-            moduleData={selectedModule}
-            onClose={() => setSelectedModule(null)}
+          <ChipInfoPanel
+            selectedCell={selectedModule}
           />
 
-          <Card title="PIPELINE STATUS SUMMARY">
+          <Card title="DEF FILE SPECIFICATIONS">
             <div className="space-y-2 font-mono text-xs text-slate-700">
               <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Target Tech:</span>
-                <span className="text-blue-700 font-bold">SkyWater 130nm</span>
+                <span className="text-slate-500">DEF Version:</span>
+                <span className="text-blue-700 font-bold">5.8</span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Standard Cells:</span>
-                <span className="text-slate-900 font-bold">916 gates</span>
+                <span className="text-slate-500">Die Bounds:</span>
+                <span className="text-slate-900 font-bold">(0 0) (100 100) µm</span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Net Count:</span>
-                <span className="text-slate-900 font-bold">1,042 nets</span>
+                <span className="text-slate-500">Stacked Layers:</span>
+                <span className="text-slate-900 font-bold">M1, M2, M3 (with Vias)</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-500">DEF Export:</span>
-                <span className="text-emerald-700 font-bold">ALU_OPTIMIZED.def</span>
+                <span className="text-slate-500">Placement Rows:</span>
+                <span className="text-emerald-700 font-bold">24 Rows (3.4µm pitch)</span>
               </div>
             </div>
           </Card>

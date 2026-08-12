@@ -1,14 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { usePipeline } from '../context/PipelineContext';
-import ChipCanvas from '../components/chip3d/ChipCanvas';
+import OpenRoad3DChipCanvas from '../components/chip3d/OpenRoad3DChipCanvas';
 import LayerControls from '../components/chip3d/LayerControls';
-import ModuleTooltip from '../components/chip3d/ModuleTooltip';
 import ChipComparisonView from '../components/chip3d/ChipComparisonView';
 import PPAMetrics from '../components/metrics/PPAMetrics';
 import ComparisonCard from '../components/metrics/ComparisonCard';
 import Button from '../components/common/Button';
-import Card from '../components/common/Card';
-import { ArrowLeftRight, Activity } from 'lucide-react';
+import { ArrowLeftRight } from 'lucide-react';
 
 export default function Chip3D() {
   const {
@@ -24,10 +22,12 @@ export default function Chip3D() {
     setShowCongestion,
     comparisonMode,
     setComparisonMode,
-    wireVisibility,
-    setWireVisibility,
     ppaMetrics
   } = usePipeline();
+
+  const [cameraPreset, setCameraPreset] = useState('ISOMETRIC');
+  const [resetTrigger, setResetTrigger] = useState(0);
+  const [visibleLayers, setVisibleLayers] = useState({ m1: true, m2: true, m3: true, via: true });
 
   return (
     <div className="space-y-6">
@@ -37,10 +37,10 @@ export default function Chip3D() {
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono text-blue-700 font-bold">04 WORKSTATION</span>
             <span className="text-slate-300">•</span>
-            <h2 className="text-base font-bold text-slate-900 font-sans tracking-tight">3D SEMICONDUCTOR CHIP VISUALIZATION</h2>
+            <h2 className="text-base font-bold text-slate-900 font-sans tracking-tight">3D CHIP VISUAL EXPLORATION</h2>
           </div>
           <p className="text-xs font-mono text-slate-600 mt-0.5">
-            Interactive Three.js WebGL rendering of DEF geometry, routing tracks & timing path.
+            Explore the complete 3D chip structure: Zoom in to visually inspect M1, M2, M3, and VIA layers.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export default function Chip3D() {
         </div>
       </div>
 
-      {/* Layer Controls Toolbar */}
+      {/* Simplified 4-Layer Controls & 3D Camera Controls Toolbar */}
       <LayerControls
         viewMode={viewMode}
         setViewMode={setViewMode}
@@ -64,11 +64,14 @@ export default function Chip3D() {
         setShowCriticalPath={setShowCriticalPath}
         showCongestion={showCongestion}
         setShowCongestion={setShowCongestion}
-        wireVisibility={wireVisibility}
-        setWireVisibility={setWireVisibility}
+        cameraPreset={cameraPreset}
+        setCameraPreset={setCameraPreset}
+        visibleLayers={visibleLayers}
+        setVisibleLayers={setVisibleLayers}
+        onResetView={() => setResetTrigger((r) => r + 1)}
       />
 
-      {/* Main 3D Canvas / Dual Comparison Workspace */}
+      {/* Dedicated Full-Width 3D OpenROAD WebGL Canvas (No Side Inspector Panel) */}
       {comparisonMode ? (
         <ChipComparisonView
           beforeChipData={beforeChipData}
@@ -78,61 +81,30 @@ export default function Chip3D() {
           viewMode={viewMode}
           showCriticalPath={showCriticalPath}
           showCongestion={showCongestion}
+          cameraPreset={cameraPreset}
         />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Main 3D Canvas (8 cols) */}
-          <div className="lg:col-span-8 space-y-4">
-            <div className="h-[560px] rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm relative">
-              {/* HUD Overlay */}
-              <div className="absolute top-4 left-4 z-10 pointer-events-none font-mono text-xs text-slate-700 bg-white/90 p-2.5 rounded-lg border border-slate-200 shadow-sm backdrop-blur-md">
-                <div>CHIP: <strong className="text-blue-700 font-bold">ALU 32-BIT (SKY130)</strong></div>
-                <div>VIEW MODE: <strong className="text-emerald-700 uppercase font-bold">{viewMode}</strong></div>
-                <div>CRITICAL PATH: <strong className={showCriticalPath ? 'text-rose-700 font-bold' : 'text-slate-500'}>{showCriticalPath ? 'ON' : 'OFF'}</strong></div>
-              </div>
-
-              <ChipCanvas
-                chipData={chipData}
-                selectedModule={selectedModule}
-                onSelectModule={setSelectedModule}
-                viewMode={viewMode}
-                showCriticalPath={showCriticalPath}
-                showCongestion={showCongestion}
-                wireVisibility={wireVisibility}
-              />
+        <div className="w-full space-y-4">
+          <div className="h-[680px] rounded-xl border border-slate-800 bg-slate-950 overflow-hidden shadow-sm relative">
+            {/* HUD Specs Overlay */}
+            <div className="absolute top-4 left-4 z-10 pointer-events-none font-mono text-xs text-slate-300 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 shadow-sm backdrop-blur-md">
+              <div>DESIGN: <strong className="text-blue-400 font-bold">alu_32bit_top_opt</strong></div>
+              <div>VIEW MODE: <strong className="text-emerald-400 uppercase font-bold">{viewMode}</strong></div>
+              <div>CAMERA PRESET: <strong className="text-blue-400 uppercase font-bold">{cameraPreset}</strong></div>
+              <div>CRITICAL PATH: <strong className={showCriticalPath ? 'text-rose-400 font-bold' : 'text-slate-500'}>{showCriticalPath ? 'ON' : 'OFF'}</strong></div>
             </div>
-          </div>
 
-          {/* Module Inspector & PPA Side Panel */}
-          <div className="lg:col-span-4 space-y-6">
-            <ModuleTooltip
-              moduleData={selectedModule}
-              onClose={() => setSelectedModule(null)}
+            <OpenRoad3DChipCanvas
+              chipData={chipData}
+              selectedModule={selectedModule}
+              onSelectModule={setSelectedModule}
+              viewMode={viewMode}
+              showCriticalPath={showCriticalPath}
+              showCongestion={showCongestion}
+              cameraPreset={cameraPreset}
+              resetTrigger={resetTrigger}
+              visibleLayers={visibleLayers}
             />
-
-            {showCriticalPath && (
-              <Card title="CRITICAL TIMING PATH" icon={Activity}>
-                <div className="space-y-2 font-mono text-xs">
-                  <div className="flex justify-between py-1 border-b border-slate-100">
-                    <span className="text-slate-500">Total Path Delay:</span>
-                    <strong className="text-rose-700 font-bold">{chipData.criticalPath?.delay}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-100">
-                    <span className="text-slate-500">Timing Slack:</span>
-                    <strong className="text-emerald-700 font-bold">{chipData.criticalPath?.slack}</strong>
-                  </div>
-                  <div className="pt-2 text-[10px] text-slate-600 space-y-1">
-                    <div className="font-semibold text-slate-800 mb-1">SIGNAL WAYPOINTS:</div>
-                    {chipData.criticalPath?.waypoints?.map((wp, i) => (
-                      <div key={i} className="flex items-center gap-1 text-slate-800">
-                        <span className="text-blue-700 font-bold">{i + 1}.</span>
-                        <span>{wp.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Card>
-            )}
           </div>
         </div>
       )}
