@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "stage": "verilator",
+  "validation": {
+    "status": "failed",
+    "return_code": -1,
+    "stdout": "",
+    "stderr": "[WinError 2] The system cannot find the file specified"
+  },
+  "run_id": "run_c9deb1305781",
+  "design_id": "design_93c6159440e3",
+  "completed_at": "2026-08-12T04:28:11.585335+00:00"
+}

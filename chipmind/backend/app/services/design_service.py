@@ -136,6 +136,75 @@ class DesignService:
 
         return designs
 
+    async def save_optimized_version(
+        self,
+        project_id: str,
+        filename: str,
+        content: bytes,
+    ) -> dict:
+        """
+        Persist an accepted AI-optimized RTL candidate as the new,
+        latest version of a design (same versioning scheme as
+        upload_design, minus the multipart-upload-specific validation).
+        """
+
+        designs = await designs_store.read()
+
+        project_designs = [
+            design
+            for design in designs
+            if design["project_id"] == project_id
+        ]
+
+        version = (
+            max(
+                (
+                    design["version"]
+                    for design in project_designs
+                ),
+                default=0,
+            )
+            + 1
+        )
+
+        design_id = generate_id("design")
+
+        now = datetime.now(timezone.utc)
+
+        safe_filename = Path(filename).name
+
+        relative_path = (
+            f"designs/uploads/"
+            f"{project_id}/"
+            f"v{version}/"
+            f"{safe_filename}"
+        )
+
+        await file_store.save(
+            relative_path,
+            content,
+        )
+
+        design = {
+            "id": design_id,
+            "project_id": project_id,
+            "name": Path(safe_filename).stem,
+            "filename": safe_filename,
+            "language": detect_rtl_language(safe_filename),
+            "version": version,
+            "file_size": len(content),
+            "status": "optimized",
+            "storage_path": relative_path,
+            "created_at": now.isoformat(),
+            "updated_at": now.isoformat(),
+        }
+
+        designs.append(design)
+
+        await designs_store.write(designs)
+
+        return design
+
     async def get_design(
         self,
         design_id: str,

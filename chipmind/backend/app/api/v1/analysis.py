@@ -25,6 +25,11 @@ router = APIRouter(
 analysis_service = AnalysisService(
     settings.oss_cad_suite,
     settings.liberty_file,
+    settings.default_switching_activity,
+    settings.default_clock_frequency_mhz,
+    settings.target_area_um2,
+    settings.target_delay_ns,
+    settings.target_power_mw,
 )
 
 @router.post("/test")
@@ -171,6 +176,15 @@ async def analyze_design(
         ),
         "synthesis": result.get(
             "synthesis"
+        ),
+        "timing": result.get(
+            "timing"
+        ),
+        "power": result.get(
+            "power"
+        ),
+        "ppa": result.get(
+            "ppa"
         ),
     }
 

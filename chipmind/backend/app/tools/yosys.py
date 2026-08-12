@@ -29,6 +29,7 @@ class YosysTool:
         rtl_file: str,
         top_module: str,
         cwd: str | None = None,
+        netlist_json: str | None = None,
     ):
 
         rtl = Path(rtl_file)
@@ -78,6 +79,21 @@ class YosysTool:
         # Yosys synthesis + Nangate45 mapping
         # -----------------------------------------
 
+        write_json_stage = ""
+
+        if netlist_json:
+
+            netlist_path = Path(netlist_json)
+
+            netlist_path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+
+            write_json_stage = (
+                f'write_json "{netlist_path}"; '
+            )
+
         script = (
             f'read_verilog "{rtl}"; '
             f"hierarchy -top {top_module}; "
@@ -86,6 +102,7 @@ class YosysTool:
             "techmap; "
             "opt; "
             f'abc -liberty "{liberty}"; '
+            f"{write_json_stage}"
             "stat"
         )
 

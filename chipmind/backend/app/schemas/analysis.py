@@ -11,3 +11,6 @@ class AnalysisResponse(BaseModel):
     status: str
     validation: dict | None = None
     synthesis: dict | None = None
+    timing: dict | None = None
+    power: dict | None = None
+    ppa: dict | None = None

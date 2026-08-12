@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     debug: bool = True
 
     gemini_api_key: str = ""
+    gemini_model: str = "gemini-flash-latest"
+
+    # Minimum improvement (%) on the targeted bottleneck metric for an
+    # AI-generated RTL candidate to be accepted over the baseline.
+    optimization_min_improvement_pct: float = 1.0
 
     storage_root: str = "../storage"
     rtl_root: str = "../rtl"
@@ -27,6 +32,17 @@ class Settings(BaseSettings):
     / "nangate45"
     / "NangateOpenCellLibrary_typical.lib"
 )
+
+    default_switching_activity: float = 0.1
+    default_clock_frequency_mhz: float = 100.0
+
+    # Reference PPA budgets used only to rank which objective (power,
+    # performance, or area) is closest to its limit for a given design.
+    # These are placeholder engineering targets, not a real spec - tune
+    # them per project via .env.
+    target_area_um2: float = 200.0
+    target_delay_ns: float = 5.0
+    target_power_mw: float = 10.0
 
     api_v1_prefix: str = "/api/v1"
 

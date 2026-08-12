@@ -1,26 +1,32 @@
 from pydantic import BaseModel
 
 
-class AreaMetrics(BaseModel):
-    wires: int
-    wire_bits: int
-    public_wires: int
-    public_wire_bits: int
-    ports: int
-    port_bits: int
-    cells: int
+class PPASummaryMetrics(BaseModel):
+    area_um2: float
+    delay_ns: float
+    logic_depth: int
+    leakage_power_mw: float
+    dynamic_power_mw: float
+    total_power_mw: float
 
 
-class TimingMetrics(BaseModel):
-    critical_path: float | None = None
-    max_frequency: float | None = None
+class PPATargets(BaseModel):
+    area_um2: float
+    delay_ns: float
+    power_mw: float
 
 
-class PowerMetrics(BaseModel):
-    estimated_power: float | None = None
+class PPAUtilization(BaseModel):
+    area: float
+    timing: float
+    power: float
 
 
-class PPAMetrics(BaseModel):
-    area: AreaMetrics
-    timing: TimingMetrics
-    power: PowerMetrics
+class PPAResult(BaseModel):
+    status: str
+    summary: PPASummaryMetrics | None = None
+    targets: PPATargets | None = None
+    utilization: PPAUtilization | None = None
+    bottleneck: str | None = None
+    ranking: list[str] | None = None
+    error: str | None = None

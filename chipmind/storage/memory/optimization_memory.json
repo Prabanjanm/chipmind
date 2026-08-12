@@ -1,0 +1,122 @@
+[
+  {
+    "id": "opt_245ecaaff9d8",
+    "design_id": "design_93c6159440e3",
+    "project_id": "project_4b756ccf14a7",
+    "top_module": "alu",
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  wire [7:0] a,\r\n    input  wire [7:0] b,\r\n    input  wire [1:0] op,\r\n    output reg  [7:0] result\r\n);\r\n\r\nalways @(*) begin\r\n    case (op)\r\n        2'b00: result = a + b;\r\n        2'b01: result = a - b;\r\n        2'b10: result = a & b;\r\n        2'b11: result = a | b;\r\n        default: result = 8'b0;\r\n    endcase\r\nend\r\n\r\nendmodule\r\n\r\n",
+    "candidate_rtl": "module alu (\n    input  wire [7:0] a,\n    input  wire [7:0] b,\n    input  wire [1:0] op,\n    output wire [7:0] result\n);\n\n    wire [7:0] b_mod = b ^ {8{op[0]}};\n    wire [7:0] add_sub = a + b_mod + op[0];\n    wire [7:0] logic_op = op[0] ? (a | b) : (a & b);\n\n    assign result = op[1] ? logic_op : add_sub;\n\nendmodule",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 103.208,
+        "delay_ns": 2.462615,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002215,
+        "dynamic_power_mw": 2.418151,
+        "total_power_mw": 2.420366
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.51604,
+        "timing": 0.492523,
+        "power": 0.242037
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": null,
+    "candidate_validation": {
+      "status": "failed",
+      "return_code": 1,
+      "stdout": "",
+      "stderr": "%Warning-EOFNEWLINE: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_634d34dc75ad\\input\\alu.v:14:10: Missing newline at end of file (POSIX 3.206).\n                                                                                                                      : ... Suggest add newline.\n   14 | endmodule\n      |          ^\n                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.051\n                     ... Use \"/* verilator lint_off EOFNEWLINE */\" and lint_on around source to disable this message.\n%Error: Exiting due to 1 warning(s)\n"
+    },
+    "decision": "rejected",
+    "reason": "Candidate is invalid: failed at the verilator stage",
+    "new_design_id": null,
+    "created_at": "2026-08-12T05:16:51.719583+00:00"
+  },
+  {
+    "id": "opt_ad8ab214f60b",
+    "design_id": "design_93c6159440e3",
+    "project_id": "project_4b756ccf14a7",
+    "top_module": "alu",
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  wire [7:0] a,\r\n    input  wire [7:0] b,\r\n    input  wire [1:0] op,\r\n    output reg  [7:0] result\r\n);\r\n\r\nalways @(*) begin\r\n    case (op)\r\n        2'b00: result = a + b;\r\n        2'b01: result = a - b;\r\n        2'b10: result = a & b;\r\n        2'b11: result = a | b;\r\n        default: result = 8'b0;\r\n    endcase\r\nend\r\n\r\nendmodule\r\n\r\n",
+    "candidate_rtl": "module alu (\n    input  wire [7:0] a,\n    input  wire [7:0] b,\n    input  wire [1:0] op,\n    output wire [7:0] result\n);\n\n    wire [7:0] b_xor = b ^ {8{op[0]}};\n    wire [7:0] sum = a + b_xor + op[0];\n    wire [7:0] logic_res = op[0] ? (a | b) : (a & b);\n\n    assign result = op[1] ? logic_res : sum;\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 103.208,
+        "delay_ns": 2.462615,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002215,
+        "dynamic_power_mw": 2.418151,
+        "total_power_mw": 2.420366
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.51604,
+        "timing": 0.492523,
+        "power": 0.242037
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 99.75,
+        "delay_ns": 2.717931,
+        "logic_depth": 11,
+        "leakage_power_mw": 0.002298,
+        "dynamic_power_mw": 2.22033,
+        "total_power_mw": 2.222628
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.49875,
+        "timing": 0.543586,
+        "power": 0.222263
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_validation": {
+      "status": "passed",
+      "return_code": 0,
+      "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.042 MB sources in 2 modules, into 0.012 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.016 s (elab=0.000, cvt=0.005, bld=0.000); cpu 0.000 s on 1 threads; allocated 13.605 MB\n",
+      "stderr": ""
+    },
+    "decision": "accepted",
+    "reason": "Candidate improved area by 3.35% (103.208 -> 99.75) while keeping timing and power within their target budgets",
+    "new_design_id": "design_ce072fe8ba57",
+    "created_at": "2026-08-12T05:18:12.605854+00:00"
+  }
+]

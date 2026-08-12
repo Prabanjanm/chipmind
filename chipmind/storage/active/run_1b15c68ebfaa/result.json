@@ -1,0 +1,29 @@
+{
+  "status": "failed",
+  "stage": "yosys",
+  "validation": {
+    "status": "passed",
+    "return_code": 0,
+    "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-159-g490bd3896 (mod)\n- Verilator: Built from 0.037 MB sources in 2 modules, into 0.011 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.097 s (elab=0.000, cvt=0.004, bld=0.000); cpu 0.000 s on 1 threads; allocated 13.500 MB\n",
+    "stderr": ""
+  },
+  "synthesis": {
+    "status": "failed",
+    "return_code": 3221225781,
+    "metrics": {},
+    "area": {
+      "wires": 0,
+      "wire_bits": 0,
+      "public_wires": 0,
+      "public_wire_bits": 0,
+      "ports": 0,
+      "port_bits": 0,
+      "cells": 0
+    },
+    "stdout": "",
+    "stderr": ""
+  },
+  "run_id": "run_1b15c68ebfaa",
+  "design_id": "design_93c6159440e3",
+  "completed_at": "2026-08-12T01:30:43.237900+00:00"
+}
