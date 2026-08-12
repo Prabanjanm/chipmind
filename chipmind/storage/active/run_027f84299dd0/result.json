@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "stage": "verilator",
+  "validation": {
+    "status": "failed",
+    "return_code": 1,
+    "stdout": "",
+    "stderr": "%Warning-DECLFILENAME: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_027f84299dd0\\input\\module calculator.v:1:8: Filename 'module calculator' does not match MODULE name: 'calculator'\n    1 | module calculator (\n      |        ^~~~~~~~~~\n                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.051\n                       ... Use \"/* verilator lint_off DECLFILENAME */\" and lint_on around source to disable this message.\n%Error: Exiting due to 1 warning(s)\n"
+  },
+  "run_id": "run_027f84299dd0",
+  "design_id": "design_24ca86d8e4ad",
+  "completed_at": "2026-08-12T10:24:53.241185+00:00"
+}

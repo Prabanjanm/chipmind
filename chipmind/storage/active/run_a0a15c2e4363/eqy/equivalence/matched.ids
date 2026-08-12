@@ -1,0 +1,6 @@
+# [*] gold-match *
+alu a a
+alu b b
+alu carry carry
+alu op op
+alu y y

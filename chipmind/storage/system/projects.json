@@ -5,5 +5,33 @@
     "description": "Test project for ChipMind EDA analysis",
     "created_at": "2026-08-11T17:58:42.352692+00:00",
     "updated_at": "2026-08-11T17:58:42.352692+00:00"
+  },
+  {
+    "id": "project_f42a8b48b381",
+    "name": "smoke-test",
+    "description": null,
+    "created_at": "2026-08-12T08:05:16.011118+00:00",
+    "updated_at": "2026-08-12T08:05:16.011118+00:00"
+  },
+  {
+    "id": "project_72c83a8ce0e9",
+    "name": "smoke-test2",
+    "description": null,
+    "created_at": "2026-08-12T08:05:16.293324+00:00",
+    "updated_at": "2026-08-12T08:05:16.293324+00:00"
+  },
+  {
+    "id": "project_aec94fae4ba4",
+    "name": "smoke-test-3",
+    "description": null,
+    "created_at": "2026-08-12T08:05:24.941374+00:00",
+    "updated_at": "2026-08-12T08:05:24.941374+00:00"
+  },
+  {
+    "id": "project_5d292142e52d",
+    "name": "test2",
+    "description": null,
+    "created_at": "2026-08-12T08:28:29.086199+00:00",
+    "updated_at": "2026-08-12T08:28:29.086199+00:00"
   }
 ]

@@ -54,6 +54,14 @@ class DesignService:
                 detail="Uploaded RTL file is empty",
             )
 
+        if not content.endswith(b"\n"):
+            # Verilator (-Wall) treats a missing trailing newline as a
+            # fatal EOFNEWLINE error, not just a warning. Same fix
+            # already applied to Gemini-generated candidates in
+            # optimization_service.py - a formatting quirk in the
+            # source file shouldn't fail lint before analysis even runs.
+            content += b"\n"
+
         designs = await designs_store.read()
 
         project_designs = [

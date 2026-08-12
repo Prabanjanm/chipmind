@@ -1,0 +1,1 @@
+alu_test alu_test.result xbits : result[3:0]

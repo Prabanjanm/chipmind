@@ -1,0 +1,1315 @@
+{
+  "creator": "Yosys 0.68+50 (git sha1 bf86dd7fa-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "modules": {
+    "alu_test": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:1.1-16.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9 ]
+        },
+        "op": {
+          "direction": "input",
+          "bits": [ 10, 11 ]
+        },
+        "result": {
+          "direction": "output",
+          "bits": [ 12, 13, 14, 15 ]
+        }
+      },
+      "cells": {
+        "$abc$311$auto$blifparse.cc:397:parse_blif$312": {
+          "hide_name": 1,
+          "type": "INV_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 6 ],
+            "ZN": [ 16 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$313": {
+          "hide_name": 1,
+          "type": "INV_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 7 ],
+            "ZN": [ 17 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$314": {
+          "hide_name": 1,
+          "type": "INV_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 8 ],
+            "ZN": [ 18 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$315": {
+          "hide_name": 1,
+          "type": "INV_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 10 ],
+            "ZN": [ 19 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$316": {
+          "hide_name": 1,
+          "type": "INV_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 11 ],
+            "ZN": [ 20 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$317": {
+          "hide_name": 1,
+          "type": "NOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 4 ],
+            "A2": [ 8 ],
+            "ZN": [ 21 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$318": {
+          "hide_name": 1,
+          "type": "AND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 4 ],
+            "A2": [ 8 ],
+            "ZN": [ 22 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$319": {
+          "hide_name": 1,
+          "type": "NOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 21 ],
+            "A2": [ 22 ],
+            "ZN": [ 23 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$320": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 17 ],
+            "A2": [ 3 ],
+            "ZN": [ 24 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$321": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 7 ],
+            "A2": [ 3 ],
+            "ZN": [ 25 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$322": {
+          "hide_name": 1,
+          "type": "NOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 7 ],
+            "A2": [ 3 ],
+            "ZN": [ 26 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$323": {
+          "hide_name": 1,
+          "type": "XNOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 3 ],
+            "ZN": [ 27 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$324": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 2 ],
+            "A2": [ 6 ],
+            "ZN": [ 28 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$325": {
+          "hide_name": 1,
+          "type": "OR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 2 ],
+            "A2": [ 6 ],
+            "ZN": [ 29 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$326": {
+          "hide_name": 1,
+          "type": "OAI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 27 ],
+            "B1": [ 16 ],
+            "B2": [ 2 ],
+            "ZN": [ 30 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$327": {
+          "hide_name": 1,
+          "type": "AOI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 23 ],
+            "B1": [ 24 ],
+            "B2": [ 30 ],
+            "ZN": [ 31 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$328": {
+          "hide_name": 1,
+          "type": "NAND3_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 23 ],
+            "A2": [ 24 ],
+            "A3": [ 30 ],
+            "ZN": [ 32 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$329": {
+          "hide_name": 1,
+          "type": "NOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 19 ],
+            "A2": [ 11 ],
+            "ZN": [ 33 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$330": {
+          "hide_name": 1,
+          "type": "INV_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 33 ],
+            "ZN": [ 34 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$331": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 32 ],
+            "A2": [ 33 ],
+            "ZN": [ 35 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$332": {
+          "hide_name": 1,
+          "type": "OAI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 25 ],
+            "B1": [ 26 ],
+            "B2": [ 28 ],
+            "ZN": [ 36 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$333": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 19 ],
+            "A2": [ 20 ],
+            "ZN": [ 37 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$334": {
+          "hide_name": 1,
+          "type": "AOI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 37 ],
+            "B1": [ 36 ],
+            "B2": [ 23 ],
+            "ZN": [ 38 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$335": {
+          "hide_name": 1,
+          "type": "OAI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 38 ],
+            "B1": [ 36 ],
+            "B2": [ 23 ],
+            "ZN": [ 39 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$336": {
+          "hide_name": 1,
+          "type": "OAI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 11 ],
+            "B1": [ 22 ],
+            "B2": [ 10 ],
+            "ZN": [ 40 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$337": {
+          "hide_name": 1,
+          "type": "OAI221_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 39 ],
+            "B1": [ 40 ],
+            "B2": [ 21 ],
+            "C1": [ 31 ],
+            "C2": [ 35 ],
+            "ZN": [ 14 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$338": {
+          "hide_name": 1,
+          "type": "NOR3_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 2 ],
+            "A2": [ 16 ],
+            "A3": [ 27 ],
+            "ZN": [ 41 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$339": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 30 ],
+            "A2": [ 33 ],
+            "ZN": [ 42 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$340": {
+          "hide_name": 1,
+          "type": "OR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 41 ],
+            "A2": [ 42 ],
+            "ZN": [ 43 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$341": {
+          "hide_name": 1,
+          "type": "XNOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 27 ],
+            "B": [ 28 ],
+            "ZN": [ 44 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$342": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 19 ],
+            "A2": [ 25 ],
+            "ZN": [ 45 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$343": {
+          "hide_name": 1,
+          "type": "NAND2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 11 ],
+            "A2": [ 45 ],
+            "ZN": [ 46 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$344": {
+          "hide_name": 1,
+          "type": "OAI221_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 43 ],
+            "B1": [ 44 ],
+            "B2": [ 37 ],
+            "C1": [ 46 ],
+            "C2": [ 26 ],
+            "ZN": [ 13 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$345": {
+          "hide_name": 1,
+          "type": "OAI211_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 28 ],
+            "B": [ 29 ],
+            "C1": [ 10 ],
+            "C2": [ 20 ],
+            "ZN": [ 47 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$346": {
+          "hide_name": 1,
+          "type": "OAI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 47 ],
+            "B1": [ 28 ],
+            "B2": [ 20 ],
+            "ZN": [ 12 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$347": {
+          "hide_name": 1,
+          "type": "XOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 9 ],
+            "Z": [ 48 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$348": {
+          "hide_name": 1,
+          "type": "AOI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 31 ],
+            "B1": [ 18 ],
+            "B2": [ 4 ],
+            "ZN": [ 49 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$349": {
+          "hide_name": 1,
+          "type": "XNOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 48 ],
+            "B": [ 49 ],
+            "ZN": [ 50 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$350": {
+          "hide_name": 1,
+          "type": "AOI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 10 ],
+            "B1": [ 9 ],
+            "B2": [ 5 ],
+            "ZN": [ 51 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$351": {
+          "hide_name": 1,
+          "type": "NOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A1": [ 20 ],
+            "A2": [ 51 ],
+            "ZN": [ 52 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$352": {
+          "hide_name": 1,
+          "type": "OAI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 52 ],
+            "B1": [ 9 ],
+            "B2": [ 5 ],
+            "ZN": [ 53 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$353": {
+          "hide_name": 1,
+          "type": "AOI21_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 22 ],
+            "B1": [ 23 ],
+            "B2": [ 36 ],
+            "ZN": [ 54 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$354": {
+          "hide_name": 1,
+          "type": "XOR2_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 48 ],
+            "B": [ 54 ],
+            "Z": [ 55 ]
+          }
+        },
+        "$abc$311$auto$blifparse.cc:397:parse_blif$355": {
+          "hide_name": 1,
+          "type": "OAI221_X1",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "connections": {
+            "A": [ 53 ],
+            "B1": [ 55 ],
+            "B2": [ 37 ],
+            "C1": [ 50 ],
+            "C2": [ 34 ],
+            "ZN": [ 15 ]
+          }
+        }
+      },
+      "netnames": {
+        "$abc$311$a[0]": {
+          "hide_name": 1,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:2.17-2.18"
+          }
+        },
+        "$abc$311$a[1]": {
+          "hide_name": 1,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:2.17-2.18"
+          }
+        },
+        "$abc$311$a[2]": {
+          "hide_name": 1,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:2.17-2.18"
+          }
+        },
+        "$abc$311$a[3]": {
+          "hide_name": 1,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:2.17-2.18"
+          }
+        },
+        "$abc$311$b[0]": {
+          "hide_name": 1,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:3.17-3.18"
+          }
+        },
+        "$abc$311$b[1]": {
+          "hide_name": 1,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:3.17-3.18"
+          }
+        },
+        "$abc$311$b[2]": {
+          "hide_name": 1,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:3.17-3.18"
+          }
+        },
+        "$abc$311$b[3]": {
+          "hide_name": 1,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:3.17-3.18"
+          }
+        },
+        "$abc$311$new_n15": {
+          "hide_name": 1,
+          "bits": [ 16 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n16": {
+          "hide_name": 1,
+          "bits": [ 17 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n17": {
+          "hide_name": 1,
+          "bits": [ 18 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n18": {
+          "hide_name": 1,
+          "bits": [ 19 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n19": {
+          "hide_name": 1,
+          "bits": [ 20 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n20": {
+          "hide_name": 1,
+          "bits": [ 21 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n21": {
+          "hide_name": 1,
+          "bits": [ 22 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n22": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n23": {
+          "hide_name": 1,
+          "bits": [ 24 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n24": {
+          "hide_name": 1,
+          "bits": [ 25 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n25": {
+          "hide_name": 1,
+          "bits": [ 26 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n26": {
+          "hide_name": 1,
+          "bits": [ 27 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n27": {
+          "hide_name": 1,
+          "bits": [ 28 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n28": {
+          "hide_name": 1,
+          "bits": [ 29 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n29": {
+          "hide_name": 1,
+          "bits": [ 30 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n30": {
+          "hide_name": 1,
+          "bits": [ 31 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n31": {
+          "hide_name": 1,
+          "bits": [ 32 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n32": {
+          "hide_name": 1,
+          "bits": [ 33 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n33": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n34": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n35": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n36": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n37": {
+          "hide_name": 1,
+          "bits": [ 38 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n38": {
+          "hide_name": 1,
+          "bits": [ 39 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n39": {
+          "hide_name": 1,
+          "bits": [ 40 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n41": {
+          "hide_name": 1,
+          "bits": [ 41 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n42": {
+          "hide_name": 1,
+          "bits": [ 42 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n43": {
+          "hide_name": 1,
+          "bits": [ 43 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n44": {
+          "hide_name": 1,
+          "bits": [ 44 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n45": {
+          "hide_name": 1,
+          "bits": [ 45 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n46": {
+          "hide_name": 1,
+          "bits": [ 46 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n48": {
+          "hide_name": 1,
+          "bits": [ 47 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n50": {
+          "hide_name": 1,
+          "bits": [ 48 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n51": {
+          "hide_name": 1,
+          "bits": [ 49 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n52": {
+          "hide_name": 1,
+          "bits": [ 50 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n53": {
+          "hide_name": 1,
+          "bits": [ 51 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n54": {
+          "hide_name": 1,
+          "bits": [ 52 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n55": {
+          "hide_name": 1,
+          "bits": [ 53 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n56": {
+          "hide_name": 1,
+          "bits": [ 54 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$new_n57": {
+          "hide_name": 1,
+          "bits": [ 55 ],
+          "attributes": {
+          }
+        },
+        "$abc$311$op[0]": {
+          "hide_name": 1,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:4.17-4.19"
+          }
+        },
+        "$abc$311$op[1]": {
+          "hide_name": 1,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:4.17-4.19"
+          }
+        },
+        "$abc$311$result[0]": {
+          "hide_name": 1,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:5.22-5.28"
+          }
+        },
+        "$abc$311$result[1]": {
+          "hide_name": 1,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:5.22-5.28"
+          }
+        },
+        "$abc$311$result[2]": {
+          "hide_name": 1,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:5.22-5.28"
+          }
+        },
+        "$abc$311$result[3]": {
+          "hide_name": 1,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:5.22-5.28"
+          }
+        },
+        "$auto$rtlil.cc:3504:NotGate$304": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3504:NotGate$306": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$106": {
+          "hide_name": 1,
+          "bits": [ 58, 59 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$109": {
+          "hide_name": 1,
+          "bits": [ 60 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$119": {
+          "hide_name": 1,
+          "bits": [ 61, 62 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$122": {
+          "hide_name": 1,
+          "bits": [ 63 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$133": {
+          "hide_name": 1,
+          "bits": [ 64, 65 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$136": {
+          "hide_name": 1,
+          "bits": [ 66 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$147": {
+          "hide_name": 1,
+          "bits": [ 67, 68 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$150": {
+          "hide_name": 1,
+          "bits": [ 69 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$161": {
+          "hide_name": 1,
+          "bits": [ 70, 71 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$164": {
+          "hide_name": 1,
+          "bits": [ 72 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:189:logic_reduce$187": {
+          "hide_name": 1,
+          "bits": [ 73 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:277:simplemap_eqne$100": {
+          "hide_name": 1,
+          "bits": [ 74 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:277:simplemap_eqne$171": {
+          "hide_name": 1,
+          "bits": [ 75 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:277:simplemap_eqne$181": {
+          "hide_name": 1,
+          "bits": [ 76 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$112": {
+          "hide_name": 1,
+          "bits": [ 77 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$114": {
+          "hide_name": 1,
+          "bits": [ 78 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$116": {
+          "hide_name": 1,
+          "bits": [ 79 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$118": {
+          "hide_name": 1,
+          "bits": [ 80 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$126": {
+          "hide_name": 1,
+          "bits": [ 81 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$128": {
+          "hide_name": 1,
+          "bits": [ 82 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$130": {
+          "hide_name": 1,
+          "bits": [ 83 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$132": {
+          "hide_name": 1,
+          "bits": [ 84 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$140": {
+          "hide_name": 1,
+          "bits": [ 85 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$142": {
+          "hide_name": 1,
+          "bits": [ 86 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$144": {
+          "hide_name": 1,
+          "bits": [ 87 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$146": {
+          "hide_name": 1,
+          "bits": [ 88 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$154": {
+          "hide_name": 1,
+          "bits": [ 89 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$156": {
+          "hide_name": 1,
+          "bits": [ 90 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$158": {
+          "hide_name": 1,
+          "bits": [ 91 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:465:simplemap_pmux$160": {
+          "hide_name": 1,
+          "bits": [ 92 ],
+          "attributes": {
+          }
+        },
+        "$or$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:12$5_Y": {
+          "hide_name": 1,
+          "bits": [ 93, 94, 95, 96 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:12.25-12.30"
+          }
+        },
+        "$procmux$10_CMP": {
+          "hide_name": 1,
+          "bits": [ 97 ],
+          "attributes": {
+          }
+        },
+        "$procmux$7_CMP": {
+          "hide_name": 1,
+          "bits": [ 98 ],
+          "attributes": {
+          }
+        },
+        "$procmux$8_CMP": {
+          "hide_name": 1,
+          "bits": [ 99 ],
+          "attributes": {
+          }
+        },
+        "$procmux$9_CMP": {
+          "hide_name": 1,
+          "bits": [ 100 ],
+          "attributes": {
+          }
+        },
+        "$techmap$add$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9$2.$auto$alumacc.cc:548:replace_alu$82.CO": {
+          "hide_name": 1,
+          "bits": [ 101, 102, 103, 104 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9.25-9.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:274.23-274.25",
+            "unused_bits": "3"
+          }
+        },
+        "$techmap$add$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9$2.$auto$alumacc.cc:548:replace_alu$82.P": {
+          "hide_name": 1,
+          "bits": [ 105, 106, 107, 108 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9.25-9.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:287.21-287.22"
+          }
+        },
+        "$techmap$add$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9$2.$auto$alumacc.cc:548:replace_alu$82.Y": {
+          "hide_name": 1,
+          "bits": [ 105, 109, 110, 111 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9.25-9.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:270.26-270.27"
+          }
+        },
+        "$techmap$add$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9$2.$auto$alumacc.cc:548:replace_alu$82.fa.X": {
+          "hide_name": 1,
+          "bits": [ 101, 112, 113, 114 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9.25-9.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:292.26-292.70|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:200.21-200.22"
+          }
+        },
+        "$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.BB": {
+          "hide_name": 1,
+          "bits": [ 115, 116, 117, 118 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:279.21-279.23"
+          }
+        },
+        "$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.CO": {
+          "hide_name": 1,
+          "bits": [ 119, 120, 121, 122 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:274.23-274.25",
+            "unused_bits": "3"
+          }
+        },
+        "$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.P": {
+          "hide_name": 1,
+          "bits": [ 123, 124, 125, 126 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:287.21-287.22"
+          }
+        },
+        "$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.Y": {
+          "hide_name": 1,
+          "bits": [ 127, 128, 129, 130 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:270.26-270.27"
+          }
+        },
+        "$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.fa.X": {
+          "hide_name": 1,
+          "bits": [ 131, 132, 133, 134 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:292.26-292.70|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:200.21-200.22",
+            "unused_bits": "3"
+          }
+        },
+        "$techmap$techmap$add$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9$2.$auto$alumacc.cc:548:replace_alu$82.lcu.$and$C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:240$206_Y": {
+          "hide_name": 1,
+          "bits": [ 135 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9.25-9.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:293.27-293.63|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:240.19-240.41"
+          }
+        },
+        "$techmap$techmap$add$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9$2.$auto$alumacc.cc:548:replace_alu$82.lcu.$and$C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:248$215_Y": {
+          "hide_name": 1,
+          "bits": [ 136 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:9.25-9.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:293.27-293.63|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:248.19-248.41"
+          }
+        },
+        "$techmap$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.lcu.$and$C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:240$206_Y": {
+          "hide_name": 1,
+          "bits": [ 137 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:293.27-293.63|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:240.19-240.41"
+          }
+        },
+        "$techmap$techmap$sub$C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10$3.$auto$alumacc.cc:548:replace_alu$85.lcu.$and$C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:248$215_Y": {
+          "hide_name": 1,
+          "bits": [ 138 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:10.25-10.30|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:293.27-293.63|C:\\Users\\Poovendhiran\\Downloads\\oss-cad-suite-windows-x64-20260812\\oss-cad-suite\\bin\\../share/yosys/techmap.v:248.19-248.41"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:2.17-2.18"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:3.17-3.18"
+          }
+        },
+        "op": {
+          "hide_name": 0,
+          "bits": [ 10, 11 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:4.17-4.19"
+          }
+        },
+        "result": {
+          "hide_name": 0,
+          "bits": [ 12, 13, 14, 15 ],
+          "attributes": {
+            "src": "C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_a284da0c33f6\\input\\alu_test.v:5.22-5.28"
+          }
+        }
+      }
+    }
+  }
+}

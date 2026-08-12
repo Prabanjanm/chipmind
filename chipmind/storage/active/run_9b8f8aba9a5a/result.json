@@ -1,0 +1,30 @@
+{
+  "status": "failed",
+  "stage": "yosys",
+  "validation": {
+    "status": "passed",
+    "return_code": 0,
+    "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.046 MB sources in 2 modules, into 0.019 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.024 s (elab=0.000, cvt=0.011, bld=0.000); cpu 0.000 s on 1 threads; allocated 14.012 MB\n",
+    "stderr": ""
+  },
+  "synthesis": {
+    "status": "failed",
+    "return_code": 1,
+    "metrics": {
+      "wires": 0,
+      "wire_bits": 0,
+      "public_wires": 0,
+      "public_wire_bits": 0,
+      "ports": 0,
+      "port_bits": 0,
+      "cells": 0,
+      "cell_types": {}
+    },
+    "area": {},
+    "stdout": "\n /----------------------------------------------------------------------------\\\n |  yosys -- Yosys Open SYnthesis Suite                                       |\n |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |\n |  Distributed under an ISC-like license, type \"license\" to see terms        |\n \\----------------------------------------------------------------------------/\n Yosys 0.68+50 (git sha1 bf86dd7fa-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)\n\n-- Running command `read_verilog \"C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_9b8f8aba9a5a\\input\\module calculator.v\"; hierarchy -top ttt; proc; opt; techmap; opt; abc -liberty \"C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\backend\\tech\\nangate45\\NangateOpenCellLibrary_typical.lib\"; write_json \"C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_9b8f8aba9a5a\\yosys\\netlist.json\"; stat' --\n\n1. Executing Verilog-2005 frontend: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_9b8f8aba9a5a\\input\\module calculator.v\nParsing Verilog input from `C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_9b8f8aba9a5a\\input\\module calculator.v' to AST representation.\nGenerating RTLIL representation for module `\\calculator'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n",
+    "stderr": "ERROR: Module `ttt' not found!\n"
+  },
+  "run_id": "run_9b8f8aba9a5a",
+  "design_id": "design_24ca86d8e4ad",
+  "completed_at": "2026-08-12T10:27:57.944745+00:00"
+}

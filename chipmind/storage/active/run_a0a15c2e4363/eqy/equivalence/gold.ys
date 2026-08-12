@@ -1,0 +1,7 @@
+read_verilog -sv "C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_238dfc41273e/input/alu.v"
+prep -top alu
+memory_map
+opt_clean
+check -initdrv
+setundef -undriven -undef
+write_rtlil equivalence/gold.il

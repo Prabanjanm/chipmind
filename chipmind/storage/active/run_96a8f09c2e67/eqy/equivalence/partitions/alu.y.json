@@ -1,0 +1,90 @@
+{
+  "partition": {
+    "index": 0,
+    "name": "alu.y",
+    "inbits": {
+      "a": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "b": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": [
+        0,
+        1
+      ]
+    },
+    "outbits": {
+      "y": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "crossbits": {}
+  },
+  "gold_module": {
+    "name": "gold.alu.y",
+    "internal": {},
+    "unused": {},
+    "cellcount": 9,
+    "bitcount": 62
+  },
+  "gate_module": {
+    "name": "gold.alu.y",
+    "internal": {
+      "arith": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "b_mux": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "logic_res": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "unused": {},
+    "cellcount": 7,
+    "bitcount": 75
+  }
+}

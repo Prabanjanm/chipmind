@@ -1,11 +1,13 @@
 from fastapi import (
     APIRouter,
     File,
+    HTTPException,
     UploadFile,
 )
 
 from fastapi.responses import FileResponse
 
+from app.parsers.rtl_parser import detect_top_module
 from app.schemas.design import (
     DesignListResponse,
     DesignResponse,
@@ -13,6 +15,7 @@ from app.schemas.design import (
 from app.services.design_service import (
     design_service,
 )
+from app.storage import file_store
 from app.core.config import settings
 
 
@@ -66,6 +69,36 @@ async def get_design(
     return await design_service.get_design(
         design_id
     )
+
+
+@router.get(
+    "/{design_id}/top-module",
+)
+async def get_top_module_candidates(
+    design_id: str,
+):
+    """
+    Scans the uploaded RTL for module declarations and suggests which
+    one is the real top module (whichever is never instantiated by
+    another module in the file) - a heuristic, same principle as
+    Yosys's own `hierarchy -auto-top`. Never fabricates a name: if the
+    file has zero or multiple equally-plausible top candidates,
+    `suggested_top` is null and the caller must ask the user.
+    """
+
+    design = await design_service.get_design(design_id)
+
+    try:
+        rtl_content = await file_store.read(design["storage_path"])
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=404,
+            detail="RTL file not found in storage",
+        )
+
+    rtl_text = rtl_content.decode("utf-8", errors="ignore")
+
+    return detect_top_module(rtl_text)
 
 
 @router.get(

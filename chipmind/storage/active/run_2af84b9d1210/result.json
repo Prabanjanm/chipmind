@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "stage": "verilator",
+  "validation": {
+    "status": "failed",
+    "return_code": 1,
+    "stdout": "",
+    "stderr": "%Warning-EOFNEWLINE: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\storage\\active\\run_2af84b9d1210\\input\\alu.v:21:10: Missing newline at end of file (POSIX 3.206).\n                                                                                                                      : ... Suggest add newline.\n   21 | endmodule\n      |          ^\n                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.051\n                     ... Use \"/* verilator lint_off EOFNEWLINE */\" and lint_on around source to disable this message.\n%Error: Exiting due to 1 warning(s)\n"
+  },
+  "run_id": "run_2af84b9d1210",
+  "design_id": "design_75f1b1b35ed1",
+  "completed_at": "2026-08-12T10:27:11.662049+00:00"
+}

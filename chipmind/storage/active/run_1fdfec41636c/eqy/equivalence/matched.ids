@@ -1,0 +1,5 @@
+# [*] gold-match *
+alu_test a a
+alu_test b b
+alu_test op op
+alu_test result result

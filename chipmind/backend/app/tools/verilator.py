@@ -42,6 +42,14 @@ class VerilatorTool:
             str(self.executable),
             "--lint-only",
             "-Wall",
+            # DECLFILENAME is a file-organization convention (source
+            # filename must match its module name) - irrelevant here,
+            # since ChipMind manages upload naming/versioning
+            # independently of Verilog module names. Under -Wall this
+            # is otherwise promoted to a fatal error, which would fail
+            # lint for any legitimately valid RTL uploaded under a
+            # filename that doesn't happen to match its module name.
+            "-Wno-DECLFILENAME",
             f"-I{self.include_dir}",
             rtl_file,
         ]

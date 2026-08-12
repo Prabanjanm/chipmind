@@ -118,5 +118,607 @@
     "reason": "Candidate improved area by 3.35% (103.208 -> 99.75) while keeping timing and power within their target budgets",
     "new_design_id": "design_ce072fe8ba57",
     "created_at": "2026-08-12T05:18:12.605854+00:00"
+  },
+  {
+    "id": "opt_f6af7839a893",
+    "design_id": "design_47269556b70f",
+    "project_id": "project_aec94fae4ba4",
+    "top_module": "alu_test",
+    "bottleneck_targeted": "timing",
+    "baseline_rtl": "module alu_test(\n    input [3:0] a,\n    input [3:0] b,\n    input [1:0] op,\n    output reg [3:0] result\n);\nalways @(*) begin\n    case (op)\n        2'b00: result = a + b;\n        2'b01: result = a - b;\n        2'b10: result = a & b;\n        2'b11: result = a | b;\n        default: result = 4'b0;\n    endcase\nend\nendmodule\n",
+    "candidate_rtl": "module alu_test(\n    input [3:0] a,\n    input [3:0] b,\n    input [1:0] op,\n    output [3:0] result\n);\n    wire [3:0] b_mod = b ^ {4{op[0]}};\n    wire [3:0] arith = a + b_mod + op[0];\n    wire [3:0] logic_op = op[0] ? (a | b) : (a & b);\n\n    assign result = op[1] ? logic_op : arith;\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 44.687999999999995,
+        "delay_ns": 1.477838,
+        "logic_depth": 6,
+        "leakage_power_mw": 0.001027,
+        "dynamic_power_mw": 1.041301,
+        "total_power_mw": 1.042328
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.22344,
+        "timing": 0.295568,
+        "power": 0.104233
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_metrics": null,
+    "candidate_validation": null,
+    "equivalence_check": {
+      "status": "error",
+      "reason": "eqy did not complete a formal equivalence run (return code 1); see raw eqy output for details",
+      "baseline_design_id": "design_47269556b70f",
+      "candidate_design_id": null,
+      "decision": "rejected"
+    },
+    "decision": "rejected",
+    "reason": "Formal equivalence check failed: eqy did not complete a formal equivalence run (return code 1); see raw eqy output for details",
+    "new_design_id": null,
+    "created_at": "2026-08-12T08:06:32.367136+00:00"
+  },
+  {
+    "id": "opt_dff100c67ce5",
+    "design_id": "design_47269556b70f",
+    "project_id": "project_aec94fae4ba4",
+    "top_module": "alu_test",
+    "bottleneck_targeted": "timing",
+    "baseline_rtl": "module alu_test(\n    input [3:0] a,\n    input [3:0] b,\n    input [1:0] op,\n    output reg [3:0] result\n);\nalways @(*) begin\n    case (op)\n        2'b00: result = a + b;\n        2'b01: result = a - b;\n        2'b10: result = a & b;\n        2'b11: result = a | b;\n        default: result = 4'b0;\n    endcase\nend\nendmodule\n",
+    "candidate_rtl": "module alu_test(\n    input [3:0] a,\n    input [3:0] b,\n    input [1:0] op,\n    output [3:0] result\n);\n\n    wire [3:0] add_res = a + b;\n    wire [3:0] sub_res = a - b;\n    wire [3:0] and_res = a & b;\n    wire [3:0] or_res  = a | b;\n\n    assign result = op[1] ? (op[0] ? or_res : and_res) : (op[0] ? sub_res : add_res);\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 44.687999999999995,
+        "delay_ns": 1.477838,
+        "logic_depth": 6,
+        "leakage_power_mw": 0.001027,
+        "dynamic_power_mw": 1.041301,
+        "total_power_mw": 1.042328
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.22344,
+        "timing": 0.295568,
+        "power": 0.104233
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_metrics": null,
+    "candidate_validation": null,
+    "equivalence_check": {
+      "status": "error",
+      "reason": "eqy did not complete a formal equivalence run (return code 1); see raw eqy output for details",
+      "baseline_design_id": "design_47269556b70f",
+      "candidate_design_id": null,
+      "decision": "rejected"
+    },
+    "decision": "rejected",
+    "reason": "Formal equivalence check failed: eqy did not complete a formal equivalence run (return code 1); see raw eqy output for details",
+    "new_design_id": null,
+    "created_at": "2026-08-12T08:41:50.146785+00:00"
+  },
+  {
+    "id": "opt_99e17244c777",
+    "design_id": "design_a148897defab",
+    "project_id": "project_5d292142e52d",
+    "top_module": "alu",
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  [7:0] a,\r\n    input  [7:0] b,\r\n    input  [1:0] op,\r\n    output reg [7:0] y,\r\n    output reg       carry\r\n);\r\n\r\nalways @(*) begin\r\n    y = 8'b0;\r\n    carry = 1'b0;\r\n\r\n    case (op)\r\n        2'b00: {carry, y} = a + b;\r\n        2'b01: {carry, y} = a - b;\r\n        2'b10: y = a & b;\r\n        2'b11: y = a ^ b;\r\n    endcase\r\nend\r\n\r\nendmodule\n",
+    "candidate_rtl": "module alu (\n    input  [7:0] a,\n    input  [7:0] b,\n    input  [1:0] op,\n    output [7:0] y,\n    output       carry\n);\n\n    wire [7:0] b_mux = b ^ {8{op[0]}};\n    wire [8:0] arith = a + b_mux + op[0];\n\n    wire [7:0] logic_res = op[0] ? (a ^ b) : (a & b);\n\n    assign y = op[1] ? logic_res : arith[7:0];\n    assign carry = ~op[1] & (arith[8] ^ op[0]);\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 112.518,
+        "delay_ns": 2.457142,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002595,
+        "dynamic_power_mw": 2.581433,
+        "total_power_mw": 2.584028
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.56259,
+        "timing": 0.491428,
+        "power": 0.258403
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": null,
+    "candidate_validation": null,
+    "equivalence_check": {
+      "status": "error",
+      "reason": "eqy did not complete a formal equivalence run (return code 1); see raw eqy output for details",
+      "baseline_design_id": "design_a148897defab",
+      "candidate_design_id": null,
+      "decision": "rejected"
+    },
+    "decision": "rejected",
+    "reason": "Formal equivalence check failed: eqy did not complete a formal equivalence run (return code 1); see raw eqy output for details",
+    "new_design_id": null,
+    "created_at": "2026-08-12T09:27:56.551331+00:00"
+  },
+  {
+    "id": "opt_f5ce392228b3",
+    "design_id": "design_93c6159440e3",
+    "project_id": "project_4b756ccf14a7",
+    "top_module": "alu",
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  wire [7:0] a,\r\n    input  wire [7:0] b,\r\n    input  wire [1:0] op,\r\n    output reg  [7:0] result\r\n);\r\n\r\nalways @(*) begin\r\n    case (op)\r\n        2'b00: result = a + b;\r\n        2'b01: result = a - b;\r\n        2'b10: result = a & b;\r\n        2'b11: result = a | b;\r\n        default: result = 8'b0;\r\n    endcase\r\nend\r\n\r\nendmodule\r\n\r\n",
+    "candidate_rtl": "module alu (\n    input  wire [7:0] a,\n    input  wire [7:0] b,\n    input  wire [1:0] op,\n    output wire [7:0] result\n);\n\n    wire [7:0] b_mod = b ^ {8{op[0]}};\n    wire [7:0] sum = a + b_mod + op[0];\n    wire [7:0] logic_res = op[0] ? (a | b) : (a & b);\n\n    assign result = op[1] ? logic_res : sum;\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 103.208,
+        "delay_ns": 2.462615,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002215,
+        "dynamic_power_mw": 2.418151,
+        "total_power_mw": 2.420366
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.51604,
+        "timing": 0.492523,
+        "power": 0.242037
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 99.75,
+        "delay_ns": 2.717931,
+        "logic_depth": 11,
+        "leakage_power_mw": 0.002298,
+        "dynamic_power_mw": 2.22033,
+        "total_power_mw": 2.222628
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.49875,
+        "timing": 0.543586,
+        "power": 0.222263
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_validation": {
+      "status": "passed",
+      "return_code": 0,
+      "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.042 MB sources in 2 modules, into 0.012 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.009 s (elab=0.000, cvt=0.000, bld=0.000); cpu 0.000 s on 1 threads; allocated 13.621 MB\n",
+      "stderr": ""
+    },
+    "equivalence_check": {
+      "status": "equivalent",
+      "reason": "eqy proved the candidate RTL functionally equivalent to the baseline RTL (1/1 partitions PASS)",
+      "baseline_design_id": "design_93c6159440e3",
+      "candidate_design_id": "design_96f93c8b4394",
+      "decision": "accepted"
+    },
+    "decision": "accepted",
+    "reason": "Candidate improved area by 3.35% (103.208 -> 99.75) while keeping timing and power within their target budgets",
+    "new_design_id": "design_96f93c8b4394",
+    "created_at": "2026-08-12T09:39:26.230861+00:00"
+  },
+  {
+    "id": "opt_214906a0bdb1",
+    "design_id": "design_a148897defab",
+    "project_id": "project_5d292142e52d",
+    "top_module": "alu",
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  [7:0] a,\r\n    input  [7:0] b,\r\n    input  [1:0] op,\r\n    output reg [7:0] y,\r\n    output reg       carry\r\n);\r\n\r\nalways @(*) begin\r\n    y = 8'b0;\r\n    carry = 1'b0;\r\n\r\n    case (op)\r\n        2'b00: {carry, y} = a + b;\r\n        2'b01: {carry, y} = a - b;\r\n        2'b10: y = a & b;\r\n        2'b11: y = a ^ b;\r\n    endcase\r\nend\r\n\r\nendmodule\n",
+    "candidate_rtl": "module alu (\n    input  [7:0] a,\n    input  [7:0] b,\n    input  [1:0] op,\n    output reg [7:0] y,\n    output reg       carry\n);\n\n    wire [7:0] b_mod = op[0] ? ~b : b;\n    wire [8:0] sum = {1'b0, a} + {1'b0, b_mod} + op[0];\n    wire [7:0] logic_res = op[0] ? (a ^ b) : (a & b);\n\n    always @(*) begin\n        y = op[1] ? logic_res : sum[7:0];\n        carry = op[1] ? 1'b0 : (sum[8] ^ op[0]);\n    end\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 112.518,
+        "delay_ns": 2.457142,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002595,
+        "dynamic_power_mw": 2.581433,
+        "total_power_mw": 2.584028
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.56259,
+        "timing": 0.491428,
+        "power": 0.258403
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": null,
+    "candidate_validation": null,
+    "equivalence_check": {
+      "status": "not_equivalent",
+      "reason": "eqy failed to prove equivalence for partition(s): strategies/alu.y/sby/status (MISSING), strategies/alu.carry/sby/status (MISSING)",
+      "baseline_design_id": "design_a148897defab",
+      "candidate_design_id": null,
+      "decision": "rejected"
+    },
+    "decision": "rejected",
+    "reason": "Formal equivalence check failed: eqy failed to prove equivalence for partition(s): strategies/alu.y/sby/status (MISSING), strategies/alu.carry/sby/status (MISSING)",
+    "new_design_id": null,
+    "created_at": "2026-08-12T09:52:12.809810+00:00"
+  },
+  {
+    "id": "opt_f10b5c615e42",
+    "design_id": "design_a148897defab",
+    "project_id": "project_5d292142e52d",
+    "top_module": "alu",
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  [7:0] a,\r\n    input  [7:0] b,\r\n    input  [1:0] op,\r\n    output reg [7:0] y,\r\n    output reg       carry\r\n);\r\n\r\nalways @(*) begin\r\n    y = 8'b0;\r\n    carry = 1'b0;\r\n\r\n    case (op)\r\n        2'b00: {carry, y} = a + b;\r\n        2'b01: {carry, y} = a - b;\r\n        2'b10: y = a & b;\r\n        2'b11: y = a ^ b;\r\n    endcase\r\nend\r\n\r\nendmodule\n",
+    "candidate_rtl": "module alu (\n    input  [7:0] a,\n    input  [7:0] b,\n    input  [1:0] op,\n    output reg [7:0] y,\n    output reg       carry\n);\n\n    wire [8:0] sum9 = {1'b0, a} + {1'b0, b ^ {8{op[0]}}} + op[0];\n\n    always @(*) begin\n        if (op[1]) begin\n            y = op[0] ? (a ^ b) : (a & b);\n            carry = 1'b0;\n        end else begin\n            y = sum9[7:0];\n            carry = sum9[8] ^ op[0];\n        end\n    end\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 112.518,
+        "delay_ns": 2.457142,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002595,
+        "dynamic_power_mw": 2.581433,
+        "total_power_mw": 2.584028
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.56259,
+        "timing": 0.491428,
+        "power": 0.258403
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 102.144,
+        "delay_ns": 2.943991,
+        "logic_depth": 12,
+        "leakage_power_mw": 0.002312,
+        "dynamic_power_mw": 2.309374,
+        "total_power_mw": 2.311686
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.51072,
+        "timing": 0.588798,
+        "power": 0.231169
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_validation": {
+      "status": "passed",
+      "return_code": 0,
+      "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.042 MB sources in 2 modules, into 0.012 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.014 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.016 s on 1 threads; allocated 13.938 MB\n",
+      "stderr": ""
+    },
+    "equivalence_check": {
+      "status": "equivalent",
+      "reason": "eqy proved the candidate RTL functionally equivalent to the baseline RTL (2/2 partitions PASS)",
+      "baseline_design_id": "design_a148897defab",
+      "candidate_design_id": "design_51798d06d7c3",
+      "decision": "accepted"
+    },
+    "decision": "accepted",
+    "reason": "Candidate improved area by 9.22% (112.518 -> 102.144) while keeping timing and power within their target budgets",
+    "new_design_id": "design_51798d06d7c3",
+    "created_at": "2026-08-12T09:58:02.885967+00:00"
+  },
+  {
+    "id": "opt_1058dea8408b",
+    "design_id": "design_93c6159440e3",
+    "project_id": "project_4b756ccf14a7",
+    "top_module": "alu",
+    "iteration": 1,
+    "max_iterations": 10,
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  wire [7:0] a,\r\n    input  wire [7:0] b,\r\n    input  wire [1:0] op,\r\n    output reg  [7:0] result\r\n);\r\n\r\nalways @(*) begin\r\n    case (op)\r\n        2'b00: result = a + b;\r\n        2'b01: result = a - b;\r\n        2'b10: result = a & b;\r\n        2'b11: result = a | b;\r\n        default: result = 8'b0;\r\n    endcase\r\nend\r\n\r\nendmodule\r\n\r\n",
+    "candidate_rtl": "module alu (\n    input  wire [7:0] a,\n    input  wire [7:0] b,\n    input  wire [1:0] op,\n    output wire [7:0] result\n);\n\n    wire [7:0] b_mod = b ^ {8{op[0]}};\n    wire [7:0] sum   = a + b_mod + op[0];\n    wire [7:0] logic_val = op[0] ? (a | b) : (a & b);\n\n    assign result = op[1] ? logic_val : sum;\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 103.208,
+        "delay_ns": 2.462615,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002215,
+        "dynamic_power_mw": 2.418151,
+        "total_power_mw": 2.420366
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.51604,
+        "timing": 0.492523,
+        "power": 0.242037
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 99.75,
+        "delay_ns": 2.717931,
+        "logic_depth": 11,
+        "leakage_power_mw": 0.002298,
+        "dynamic_power_mw": 2.22033,
+        "total_power_mw": 2.222628
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.49875,
+        "timing": 0.543586,
+        "power": 0.222263
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_validation": {
+      "status": "passed",
+      "return_code": 0,
+      "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.042 MB sources in 2 modules, into 0.012 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.014 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.000 s on 1 threads; allocated 13.621 MB\n",
+      "stderr": ""
+    },
+    "equivalence_check": {
+      "status": "equivalent",
+      "reason": "eqy proved the candidate RTL functionally equivalent to the baseline RTL (1/1 partitions PASS)",
+      "baseline_design_id": "design_93c6159440e3",
+      "candidate_design_id": "design_687bbc1f3717",
+      "decision": "accepted"
+    },
+    "decision": "accepted",
+    "reason": "Candidate improved area by 3.35% (103.208 -> 99.75) while keeping timing and power within their target budgets",
+    "new_design_id": "design_687bbc1f3717",
+    "created_at": "2026-08-12T10:04:51.295280+00:00"
+  },
+  {
+    "id": "opt_b27a6312a2b3",
+    "design_id": "design_75f1b1b35ed1",
+    "project_id": "project_5d292142e52d",
+    "top_module": "alu",
+    "iteration": 1,
+    "max_iterations": 10,
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  [7:0] a,\r\n    input  [7:0] b,\r\n    input  [1:0] op,\r\n    output reg [7:0] y,\r\n    output reg       carry\r\n);\r\n\r\nalways @(*) begin\r\n    y = 8'b0;\r\n    carry = 1'b0;\r\n\r\n    case (op)\r\n        2'b00: {carry, y} = a + b;\r\n        2'b01: {carry, y} = a - b;\r\n        2'b10: y = a & b;\r\n        2'b11: y = a ^ b;\r\n    endcase\r\nend\r\n\r\nendmodule\n",
+    "candidate_rtl": "module alu (\n    input  [7:0] a,\n    input  [7:0] b,\n    input  [1:0] op,\n    output [7:0] y,\n    output       carry\n);\n\n    wire [7:0] b_mod = b ^ {8{op[0]}};\n    wire [8:0] sum = a + b_mod + op[0];\n\n    assign y = op[1] ? (op[0] ? (a ^ b) : (a & b)) : sum[7:0];\n    assign carry = ~op[1] & (sum[8] ^ op[0]);\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 112.518,
+        "delay_ns": 2.457142,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002595,
+        "dynamic_power_mw": 2.581433,
+        "total_power_mw": 2.584028
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.56259,
+        "timing": 0.491428,
+        "power": 0.258403
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 104.006,
+        "delay_ns": 2.926697,
+        "logic_depth": 12,
+        "leakage_power_mw": 0.002339,
+        "dynamic_power_mw": 2.360486,
+        "total_power_mw": 2.362824
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.52003,
+        "timing": 0.585339,
+        "power": 0.236282
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_validation": {
+      "status": "passed",
+      "return_code": 0,
+      "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.042 MB sources in 2 modules, into 0.012 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.020 s (elab=0.000, cvt=0.007, bld=0.000); cpu 0.000 s on 1 threads; allocated 14.117 MB\n",
+      "stderr": ""
+    },
+    "equivalence_check": {
+      "status": "equivalent",
+      "reason": "eqy proved the candidate RTL functionally equivalent to the baseline RTL (2/2 partitions PASS)",
+      "baseline_design_id": "design_75f1b1b35ed1",
+      "candidate_design_id": "design_ec7ec1589683",
+      "decision": "accepted"
+    },
+    "decision": "accepted",
+    "reason": "Candidate improved area by 7.57% (112.518 -> 104.006) while keeping timing and power within their target budgets",
+    "new_design_id": "design_ec7ec1589683",
+    "created_at": "2026-08-12T10:44:48.366436+00:00"
+  },
+  {
+    "id": "opt_733c6f7b515b",
+    "design_id": "design_75f1b1b35ed1",
+    "project_id": "project_5d292142e52d",
+    "top_module": "alu",
+    "iteration": 1,
+    "max_iterations": 10,
+    "bottleneck_targeted": "area",
+    "baseline_rtl": "module alu (\r\n    input  [7:0] a,\r\n    input  [7:0] b,\r\n    input  [1:0] op,\r\n    output reg [7:0] y,\r\n    output reg       carry\r\n);\r\n\r\nalways @(*) begin\r\n    y = 8'b0;\r\n    carry = 1'b0;\r\n\r\n    case (op)\r\n        2'b00: {carry, y} = a + b;\r\n        2'b01: {carry, y} = a - b;\r\n        2'b10: y = a & b;\r\n        2'b11: y = a ^ b;\r\n    endcase\r\nend\r\n\r\nendmodule\n",
+    "candidate_rtl": "module alu (\n    input  [7:0] a,\n    input  [7:0] b,\n    input  [1:0] op,\n    output [7:0] y,\n    output       carry\n);\n\n    wire [7:0] b_inv = op[0] ? ~b : b;\n    wire [8:0] arith = a + b_inv + op[0];\n    wire [7:0] logic_res = op[0] ? (a ^ b) : (a & b);\n\n    assign y = op[1] ? logic_res : arith[7:0];\n    assign carry = ~op[1] & (op[0] ^ arith[8]);\n\nendmodule\n",
+    "baseline_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 112.518,
+        "delay_ns": 2.457142,
+        "logic_depth": 10,
+        "leakage_power_mw": 0.002595,
+        "dynamic_power_mw": 2.581433,
+        "total_power_mw": 2.584028
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.56259,
+        "timing": 0.491428,
+        "power": 0.258403
+      },
+      "bottleneck": "area",
+      "ranking": [
+        "area",
+        "timing",
+        "power"
+      ]
+    },
+    "candidate_metrics": {
+      "status": "passed",
+      "summary": {
+        "area_um2": 104.006,
+        "delay_ns": 2.926697,
+        "logic_depth": 12,
+        "leakage_power_mw": 0.002339,
+        "dynamic_power_mw": 2.360486,
+        "total_power_mw": 2.362824
+      },
+      "targets": {
+        "area_um2": 200.0,
+        "delay_ns": 5.0,
+        "power_mw": 10.0
+      },
+      "utilization": {
+        "area": 0.52003,
+        "timing": 0.585339,
+        "power": 0.236282
+      },
+      "bottleneck": "timing",
+      "ranking": [
+        "timing",
+        "area",
+        "power"
+      ]
+    },
+    "candidate_validation": {
+      "status": "passed",
+      "return_code": 0,
+      "stdout": "- V e r i l a t i o n   R e p o r t: Verilator 5.051 devel rev v5.050-165-g0b51926ff (mod)\n- Verilator: Built from 0.042 MB sources in 2 modules, into 0.012 MB in 3 C++ files needing 0.000 MB\n- Verilator: Walltime 0.022 s (elab=0.000, cvt=0.012, bld=0.000); cpu 0.000 s on 1 threads; allocated 14.082 MB\n",
+      "stderr": ""
+    },
+    "equivalence_check": {
+      "status": "equivalent",
+      "reason": "eqy proved the candidate RTL functionally equivalent to the baseline RTL (2/2 partitions PASS)",
+      "baseline_design_id": "design_75f1b1b35ed1",
+      "candidate_design_id": "design_15ff3bbf9b51",
+      "decision": "accepted"
+    },
+    "decision": "accepted",
+    "reason": "Candidate improved area by 7.57% (112.518 -> 104.006) while keeping timing and power within their target budgets",
+    "new_design_id": "design_15ff3bbf9b51",
+    "created_at": "2026-08-12T10:49:11.976941+00:00"
   }
 ]

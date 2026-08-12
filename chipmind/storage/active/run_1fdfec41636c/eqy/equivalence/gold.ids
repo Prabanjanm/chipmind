@@ -1,0 +1,5 @@
+alu_test . A:src="C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a284da0c33f6/input/alu_test.v:1.1-16.10" A:top=1
+alu_test result w=3:0 A:src="C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a284da0c33f6/input/alu_test.v:5.22-5.28" P=O
+alu_test op w=1:0 A:src="C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a284da0c33f6/input/alu_test.v:4.17-4.19" P=I
+alu_test b w=3:0 A:src="C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a284da0c33f6/input/alu_test.v:3.17-3.18" P=I
+alu_test a w=3:0 A:src="C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a284da0c33f6/input/alu_test.v:2.17-2.18" P=I

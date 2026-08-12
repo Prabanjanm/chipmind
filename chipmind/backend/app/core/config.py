@@ -36,6 +36,22 @@ class Settings(BaseSettings):
     default_switching_activity: float = 0.1
     default_clock_frequency_mhz: float = 100.0
 
+    # Physical design (Phase 10): OpenROAD + Nangate45 LEF/tech-LEF.
+    # None by default - these are real files/executables this repo does
+    # not ship, unlike the Liberty file above. The physical design
+    # pipeline must detect their absence and report it clearly rather
+    # than run with placeholders.
+    openroad_executable: str | None = None
+    nangate45_tech_lef: str = str(
+        BASE_DIR / "tech" / "nangate45" / "Nangate45_tech.lef"
+    )
+    nangate45_cell_lef: str = str(
+        BASE_DIR / "tech" / "nangate45" / "Nangate45.lef"
+    )
+    physical_design_utilization: float = 40.0
+    physical_design_aspect_ratio: float = 1.0
+    physical_design_core_margin_um: float = 2.0
+
     # Reference PPA budgets used only to rank which objective (power,
     # performance, or area) is closest to its limit for a given design.
     # These are placeholder engineering targets, not a real spec - tune

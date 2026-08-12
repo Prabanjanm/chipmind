@@ -1,0 +1,27 @@
+EQY 16:18:55 [equivalence] read_gold: starting process "yosys -ql equivalence/gold.log equivalence/gold.ys"
+EQY 16:18:55 [equivalence] read_gold: finished (returncode=0)
+EQY 16:18:55 [equivalence] read_gate: starting process "yosys -ql equivalence/gate.log equivalence/gate.ys"
+EQY 16:18:56 [equivalence] read_gate: finished (returncode=0)
+EQY 16:18:56 [equivalence] combine: starting process "yosys -ql equivalence/combine.log equivalence/combine.ys"
+EQY 16:18:56 [equivalence] combine: finished (returncode=0)
+EQY 16:18:56 [equivalence] partition: starting process "cd equivalence& yosys -ql partition.log partition.ys"
+EQY 16:18:56 [equivalence] partition: finished (returncode=0)
+EQY 16:18:56 [equivalence] run: starting process "make -C equivalence -f strategies.mk"
+EQY 16:18:56 [equivalence] run: make: Entering directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_aeb6078c3733/eqy/equivalence'
+EQY 16:18:56 [equivalence] run: Running strategy 'sby' on 'alu.carry'..
+EQY 16:18:58 [equivalence] run: Proved equivalence of partition 'alu.carry' using strategy 'sby'
+EQY 16:18:58 [equivalence] run: Running strategy 'sby' on 'alu.y'..
+EQY 16:19:00 [equivalence] run: Proved equivalence of partition 'alu.y' using strategy 'sby'
+EQY 16:19:00 [equivalence] run: make -f strategies.mk summary
+EQY 16:19:00 [equivalence] run: make[1]: Entering directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_aeb6078c3733/eqy/equivalence'
+EQY 16:19:01 [equivalence] run: grep: strategies/alu.y/sby/status: No such file or directory
+EQY 16:19:01 [equivalence] run: grep: strategies/alu.carry/sby/status: No such file or directory
+EQY 16:19:01 [equivalence] run: make[1]: Leaving directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_aeb6078c3733/eqy/equivalence'
+EQY 16:19:01 [equivalence] run: make: Leaving directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_aeb6078c3733/eqy/equivalence'
+EQY 16:19:01 [equivalence] run: finished (returncode=0)
+EQY 16:19:01 [equivalence] Warning: Failed to prove equivalence for 2/2 partitions:
+EQY 16:19:01 [equivalence] Failed to prove equivalence of partition alu.y/sby/status
+EQY 16:19:01 [equivalence] Failed to prove equivalence of partition alu.carry/sby/status
+EQY 16:19:01 [equivalence] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+EQY 16:19:01 [equivalence] summary: Elapsed process time unvailable on Windows
+EQY 16:19:01 [equivalence] DONE (FAIL, rc=2)

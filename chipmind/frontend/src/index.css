@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* Base surfaces */
+  --color-bg-void: #f4f5f7;
+  --color-bg-base: #f8f9fb;
+  --color-bg-panel: #ffffff;
+  --color-bg-panel-raised: #ffffff;
+  --color-bg-inset: #eef0f3;
+
+  /* Borders */
+  --color-border-subtle: #e3e6eb;
+  --color-border-default: #d3d7de;
+  --color-border-strong: #b3b9c4;
+
+  /* Text */
+  --color-text-primary: #12151b;
+  --color-text-secondary: #4b5262;
+  --color-text-tertiary: #838ba0;
+
+  /* Accents */
+  --color-cyan: #0891b2;
+  --color-cyan-dim: #0e7490;
+  --color-cyan-soft: rgba(8, 145, 178, 0.1);
+
+  --color-purple: #7c3aed;
+  --color-purple-dim: #6d28d9;
+  --color-purple-soft: rgba(124, 58, 237, 0.1);
+
+  --color-green: #059669;
+  --color-green-soft: rgba(5, 150, 105, 0.1);
+
+  --color-amber: #b45309;
+  --color-amber-soft: rgba(180, 83, 9, 0.1);
+
+  --color-red: #dc2626;
+  --color-red-soft: rgba(220, 38, 38, 0.1);
+
+  --color-blue: #2563eb;
+  --color-blue-soft: rgba(37, 99, 235, 0.1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #97a0ad;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.panel {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+}
+
+.scanline-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.06) 0%,
+    rgba(34, 211, 238, 0) 60%
+  );
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out;
+}

@@ -36,6 +36,12 @@ knowledge_store = JSONStore(
     / "knowledge.json"
 )
 
+physical_store = JSONStore(
+    settings.storage_path
+    / "system"
+    / "physical.json"
+)
+
 file_store = FileStore(
     settings.storage_path
 )
@@ -51,6 +57,7 @@ async def initialize_storage() -> None:
     await runs_store.initialize()
     await memory_store.initialize()
     await knowledge_store.initialize()
+    await physical_store.initialize()
 
     await file_store.initialize()
 

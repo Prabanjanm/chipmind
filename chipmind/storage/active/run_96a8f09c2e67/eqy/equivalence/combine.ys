@@ -1,0 +1,11 @@
+plugin -i C:\Users\Poovendhiran\Downloads\oss-cad-suite-windows-x64-20260812\oss-cad-suite\bin/../share/yosys/plugins/eqy_combine.so
+read_rtlil equivalence/gold.il
+uniquify
+hierarchy
+design -stash gold
+read_rtlil equivalence/gate_recoded.il
+uniquify
+hierarchy
+design -stash gate
+eqy_combine -gold_ids equivalence/gold.ids -gate_ids equivalence/gate_recoded.ids
+write_rtlil equivalence/combined.il

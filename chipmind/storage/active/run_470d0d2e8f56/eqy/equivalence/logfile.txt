@@ -1,0 +1,23 @@
+EQY 15:09:20 [equivalence] read_gold: starting process "yosys -ql equivalence/gold.log equivalence/gold.ys"
+EQY 15:09:20 [equivalence] read_gold: finished (returncode=0)
+EQY 15:09:20 [equivalence] read_gate: starting process "yosys -ql equivalence/gate.log equivalence/gate.ys"
+EQY 15:09:20 [equivalence] read_gate: finished (returncode=0)
+EQY 15:09:20 [equivalence] combine: starting process "yosys -ql equivalence/combine.log equivalence/combine.ys"
+EQY 15:09:20 [equivalence] combine: finished (returncode=0)
+EQY 15:09:20 [equivalence] partition: starting process "cd equivalence& yosys -ql partition.log partition.ys"
+EQY 15:09:20 [equivalence] partition: finished (returncode=0)
+EQY 15:09:20 [equivalence] run: starting process "make -C equivalence -f strategies.mk"
+EQY 15:09:20 [equivalence] run: make: Entering directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_470d0d2e8f56/eqy/equivalence'
+EQY 15:09:20 [equivalence] run: Running strategy 'sby' on 'alu.result'..
+EQY 15:09:22 [equivalence] run: Proved equivalence of partition 'alu.result' using strategy 'sby'
+EQY 15:09:22 [equivalence] run: make -f strategies.mk summary
+EQY 15:09:22 [equivalence] run: make[1]: Entering directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_470d0d2e8f56/eqy/equivalence'
+EQY 15:09:22 [equivalence] run: grep: strategies/alu.result/sby/status: No such file or directory
+EQY 15:09:22 [equivalence] run: make[1]: Leaving directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_470d0d2e8f56/eqy/equivalence'
+EQY 15:09:22 [equivalence] run: make: Leaving directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_470d0d2e8f56/eqy/equivalence'
+EQY 15:09:22 [equivalence] run: finished (returncode=0)
+EQY 15:09:22 [equivalence] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 15:09:22 [equivalence] Failed to prove equivalence of partition alu.result/sby/status
+EQY 15:09:22 [equivalence] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 15:09:22 [equivalence] summary: Elapsed process time unvailable on Windows
+EQY 15:09:22 [equivalence] DONE (FAIL, rc=2)

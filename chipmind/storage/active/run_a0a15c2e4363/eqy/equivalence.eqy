@@ -1,0 +1,14 @@
+[gold]
+read_verilog -sv "C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_238dfc41273e/input/alu.v"
+prep -top alu
+memory_map
+
+[gate]
+read_verilog -sv "C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a0a15c2e4363/input/alu.v"
+prep -top alu
+memory_map
+
+[strategy sby]
+use sby
+depth 2
+engine smtbmc bitwuzla

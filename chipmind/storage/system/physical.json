@@ -1,0 +1,20 @@
+[
+  {
+    "id": "phys_7bf4435de659",
+    "design_id": "design_93c6159440e3",
+    "project_id": "project_4b756ccf14a7",
+    "top_module": "alu",
+    "created_at": "2026-08-12T10:17:24.064903+00:00",
+    "status": "failed",
+    "error": "Physical design cannot run - missing required dependencies: OpenROAD executable (not found on PATH, in the OSS CAD Suite, or at the configured openroad_executable path); Nangate45 technology LEF file: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\backend\\tech\\nangate45\\Nangate45_tech.lef; Nangate45 standard-cell LEF file: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\backend\\tech\\nangate45\\Nangate45.lef"
+  },
+  {
+    "id": "phys_b04b29ed4316",
+    "design_id": "design_93c6159440e3",
+    "project_id": "project_4b756ccf14a7",
+    "top_module": "alu",
+    "created_at": "2026-08-12T10:21:15.072320+00:00",
+    "status": "failed",
+    "error": "Physical design cannot run - missing required dependencies: OpenROAD executable (not found on PATH, in the OSS CAD Suite, or at the configured openroad_executable path); Nangate45 technology LEF file: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\backend\\tech\\nangate45\\Nangate45_tech.lef; Nangate45 standard-cell LEF file: C:\\Users\\Poovendhiran\\ideafor\\chipmind\\chipmind\\backend\\tech\\nangate45\\Nangate45.lef"
+  }
+]

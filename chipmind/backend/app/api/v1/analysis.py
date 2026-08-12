@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
@@ -15,6 +16,8 @@ from app.storage import (
     file_store,
     run_store,
 )
+
+logger = logging.getLogger("chipmind.api.analysis")
 
 router = APIRouter(
     prefix="/analysis",
@@ -63,13 +66,27 @@ async def analyze_design(
     design_id: str,
     request: AnalysisRequest,
 ):
+    logger.info(
+        "POST /analysis/designs/%s reached (top_module=%s)",
+        design_id,
+        request.top_module,
+    )
+
     # -----------------------------------------
     # 1. Find the design
     # -----------------------------------------
 
-    design = await design_service.get_design(
-        design_id
-    )
+    try:
+        design = await design_service.get_design(
+            design_id
+        )
+    except HTTPException as exc:
+        logger.warning(
+            "POST /analysis/designs/%s - design lookup failed: %s",
+            design_id,
+            exc.detail,
+        )
+        raise
 
     project_id = design["project_id"]
 
@@ -86,12 +103,22 @@ async def analyze_design(
 
     except FileNotFoundError:
 
+        logger.warning(
+            "POST /analysis/designs/%s - RTL file not found: %s",
+            design_id,
+            storage_path,
+        )
         raise HTTPException(
             status_code=404,
             detail="RTL file not found in storage",
         )
 
     if not rtl_content:
+        logger.warning(
+            "POST /analysis/designs/%s - RTL file is empty: %s",
+            design_id,
+            storage_path,
+        )
         raise HTTPException(
             status_code=400,
             detail="RTL file is empty",
@@ -131,6 +158,8 @@ async def analyze_design(
         rtl_file=str(input_path),
         top_module=request.top_module,
         work_dir=str(run_path),
+        design_id=design_id,
+        project_id=project_id,
     )
 
     # -----------------------------------------

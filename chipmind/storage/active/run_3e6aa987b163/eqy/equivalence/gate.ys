@@ -1,0 +1,7 @@
+read_verilog -sv "C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_3e6aa987b163/input/alu_test.v"
+prep -top alu_test
+memory_map
+opt_clean
+check -initdrv
+setundef -undriven -undef
+write_rtlil equivalence/gate.il

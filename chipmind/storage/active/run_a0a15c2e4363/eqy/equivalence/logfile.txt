@@ -1,0 +1,16 @@
+EQY 15:22:12 [equivalence] read_gold: starting process "yosys -ql equivalence/gold.log equivalence/gold.ys"
+EQY 15:22:12 [equivalence] read_gold: finished (returncode=0)
+EQY 15:22:12 [equivalence] read_gate: starting process "yosys -ql equivalence/gate.log equivalence/gate.ys"
+EQY 15:22:12 [equivalence] read_gate: finished (returncode=0)
+EQY 15:22:12 [equivalence] combine: starting process "yosys -ql equivalence/combine.log equivalence/combine.ys"
+EQY 15:22:12 [equivalence] combine: finished (returncode=0)
+EQY 15:22:12 [equivalence] partition: starting process "cd equivalence& yosys -ql partition.log partition.ys"
+EQY 15:22:12 [equivalence] partition: finished (returncode=0)
+EQY 15:22:12 [equivalence] run: starting process "make -C equivalence -f strategies.mk"
+EQY 15:22:12 [equivalence] run: make: Entering directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a0a15c2e4363/eqy/equivalence'
+EQY 15:22:12 [equivalence] run: "Running strategy 'sby' on 'alu.carry'.."
+EQY 15:22:12 [equivalence] run: process_begin: CreateProcess(NULL, bash -c "cd strategies/alu.carry/sby; source run.sh", ...) failed.
+EQY 15:22:12 [equivalence] run: make (e=2): The system cannot find the file specified.
+EQY 15:22:12 [equivalence] run: make: *** [strategies.mk:9: strategies/alu.carry/sby/status] Error 2
+EQY 15:22:12 [equivalence] run: make: Leaving directory 'C:/Users/Poovendhiran/ideafor/chipmind/chipmind/storage/active/run_a0a15c2e4363/eqy/equivalence'
+EQY 15:22:12 [equivalence] run: finished (returncode=2)

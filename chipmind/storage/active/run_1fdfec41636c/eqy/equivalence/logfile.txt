@@ -1,0 +1,12 @@
+EQY 13:36:29 [equivalence] read_gold: starting process "yosys -ql equivalence/gold.log equivalence/gold.ys"
+EQY 13:36:29 [equivalence] read_gold: finished (returncode=0)
+EQY 13:36:29 [equivalence] read_gate: starting process "yosys -ql equivalence/gate.log equivalence/gate.ys"
+EQY 13:36:29 [equivalence] read_gate: finished (returncode=0)
+EQY 13:36:29 [equivalence] combine: starting process "yosys -ql equivalence/combine.log equivalence/combine.ys"
+EQY 13:36:30 [equivalence] combine: finished (returncode=0)
+EQY 13:36:30 [equivalence] partition: starting process "cd equivalence& yosys -ql partition.log partition.ys"
+EQY 13:36:32 [equivalence] partition: finished (returncode=0)
+EQY 13:36:32 [equivalence] run: starting process "make -C equivalence -f strategies.mk"
+EQY 13:36:32 [equivalence] run: 'make' is not recognized as an internal or external command,
+EQY 13:36:32 [equivalence] run: operable program or batch file.
+EQY 13:36:32 [equivalence] run: finished (returncode=1)

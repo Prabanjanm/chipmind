@@ -1,0 +1,122 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+50 (git sha1 bf86dd7fa-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `partition.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: combined.il
+
+2. Executing INSBUF pass (insert buffer cells for connected wires).
+
+3. Executing EQY PARTITION task.
+
+3.1. Processing module pair gold.alu_test / gate.alu_test.
+
+3.1.1. Processing matched IDs for module alu_test.
+
+3.1.2. Create fragment partitions for module alu_test.
+Adding output bit \result [3] to partition 0.
+Adding output bit \result [2] to partition 0.
+Adding output bit \result [1] to partition 0.
+Adding output bit \result [0] to partition 0.
+
+Final list of fragment partitions:
+  0 \result [0] \result [1] \result [2] \result [3] <= \op [1] \op [0] \b [3] \b [2] \b [1] \b [0] \a [3] \a [2] \a [1] \a [0]
+
+3.1.3. Execute partitioning commands for module alu_test.
+
+Amending partitions:
+Execute queued amend rules.
+Find automatic amend rules.
+  Checking partition 0:
+    Found 0 po matches and 0 auto/pi matches.
+
+Assigning partition names:
+Automatically naming partition 0 'result' using a PO name: result
+
+Partition Summary:
+  Fragments:
+       0: \result
+  Partitions:
+       0: result
+  Fragment-Partition-Matrix:
+           0          
+           0
+       0   #  result
+  Legend for Fragment-Partition-Matrix:
+      #  .... partition is this single fragment
+      *  .... fragments merged into single partition
+      +  .... fragments amended to the partition
+      =  .... fragment is driving a partition input
+      -  .... fragment is driving an amended fragment
+      .  .... no relationship between fragment and partition
+      ,  .... unused fragment index (as result of grouping)
+
+3.1.4. Write partitions for module alu_test.
+Adding output bit \result [3] to partition 1.
+Adding output bit \result [2] to partition 1.
+Adding output bit \result [1] to partition 1.
+Adding output bit \result [0] to partition 1.
+Adding non-output bit \op [1] to partition 1.
+Adding non-output bit \op [0] to partition 1.
+Adding non-output bit \b [3] to partition 1.
+Adding non-output bit \b [2] to partition 1.
+Adding non-output bit \b [1] to partition 1.
+Adding non-output bit \b [0] to partition 1.
+Adding non-output bit \a [3] to partition 1.
+Adding non-output bit \a [2] to partition 1.
+Adding non-output bit \a [1] to partition 1.
+Adding non-output bit \a [0] to partition 1.
+Writing partition 0 as alu_test.result.
+  partition pi bit 0: \op [1] <-> \op [1]
+  partition pi bit 1: \op [0] <-> \op [0]
+  partition pi bit 2: \b [3] <-> \b [3]
+  partition pi bit 3: \b [2] <-> \b [2]
+  partition pi bit 4: \b [1] <-> \b [1]
+  partition pi bit 5: \b [0] <-> \b [0]
+  partition pi bit 6: \a [3] <-> \a [3]
+  partition pi bit 7: \a [2] <-> \a [2]
+  partition pi bit 8: \a [1] <-> \a [1]
+  partition pi bit 9: \a [0] <-> \a [0]
+  partition po bit 0: \result [0] <-> \result [0]
+  partition po bit 1: \result [1] <-> \result [1]
+  partition po bit 2: \result [2] <-> \result [2]
+  partition po bit 3: \result [3] <-> \result [3]
+
+3.1.5. Executing RTLIL backend.
+Output filename: partitions/alu_test.result.il
+<suppressed ~579 debug messages>
+
+3.1.6. Executing CHECK pass (checking for obvious problems).
+Checking module gate.alu_test.result...
+Checking module gold.alu_test.result...
+Found and reported 0 problems.
+
+Writing partition 1 as alu_test.
+  partition pi bit 0: \op [1] <-> \op [1]
+  partition pi bit 1: \op [0] <-> \op [0]
+  partition pi bit 2: \b [3] <-> \b [3]
+  partition pi bit 3: \b [2] <-> \b [2]
+  partition pi bit 4: \b [1] <-> \b [1]
+  partition pi bit 5: \b [0] <-> \b [0]
+  partition pi bit 6: \a [3] <-> \a [3]
+  partition pi bit 7: \a [2] <-> \a [2]
+  partition pi bit 8: \a [1] <-> \a [1]
+  partition pi bit 9: \a [0] <-> \a [0]
+  partition po bit 0: \result [0] <-> \result [0]
+  partition po bit 1: \result [1] <-> \result [1]
+  partition po bit 2: \result [2] <-> \result [2]
+  partition po bit 3: \result [3] <-> \result [3]
+
+3.1.7. Executing RTLIL backend.
+Output filename: modules/alu_test.il
+<suppressed ~160 debug messages>
+
+End of script. Logfile hash: c48e60867d
+Yosys 0.68+50 (git sha1 bf86dd7fa-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 14% 2x write_rtlil (0 sec), 14% 2x read_rtlil (0 sec), ...
