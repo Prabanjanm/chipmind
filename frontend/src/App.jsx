@@ -1,27 +1,31 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AppProvider } from './context/AppContext';
-import MainLayout from './components/layout/MainLayout';
-import Dashboard from './pages/Dashboard';
-import UploadDesign from './pages/UploadDesign';
-import Optimization from './pages/Optimization';
-import ChipVisualization from './pages/ChipVisualization';
+import { PipelineProvider } from './context/PipelineContext';
+import Layout from './components/layout/Layout';
+import Home from './pages/Home';
+import Design from './pages/Design';
+import AIOptimization from './pages/AIOptimization';
+import Pipeline from './pages/Pipeline';
+import Chip3D from './pages/Chip3D';
+import History from './pages/History';
 
 export default function App() {
   return (
-    <AppProvider>
+    <PipelineProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<MainLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="upload" element={<UploadDesign />} />
-            <Route path="optimization" element={<Optimization />} />
-            <Route path="chip-visualization" element={<ChipVisualization />} />
-            {/* Catch-all redirect to Dashboard */}
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="design" element={<Design />} />
+            <Route path="ai-optimization" element={<AIOptimization />} />
+            <Route path="pipeline" element={<Pipeline />} />
+            <Route path="chip3d" element={<Chip3D />} />
+            <Route path="history" element={<History />} />
+            {/* Catch-all redirect to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
       </BrowserRouter>
-    </AppProvider>
+    </PipelineProvider>
   );
 }

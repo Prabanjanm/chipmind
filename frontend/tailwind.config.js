@@ -8,17 +8,19 @@ export default {
     extend: {
       colors: {
         chip: {
-          bg: '#0B0F17',
-          card: '#111827',
-          cardHover: '#1E293B',
-          border: '#1F293D',
-          cyan: '#00F0FF',
-          blue: '#3B82F6',
-          emerald: '#10B981',
-          amber: '#F59E0B',
-          rose: '#F43F5E',
-          purple: '#8B5CF6',
-          dark: '#070A10',
+          bg: '#F8FAFC',
+          card: '#FFFFFF',
+          cardHover: '#F1F5F9',
+          border: '#E2E8F0',
+          primary: '#2563EB',
+          navy: '#0F172A',
+          blue: '#2563EB',
+          cyan: '#0284C7',
+          emerald: '#059669',
+          amber: '#D97706',
+          rose: '#E11D48',
+          purple: '#7C3AED',
+          slate: '#64748B',
         }
       },
       fontFamily: {
@@ -26,25 +28,15 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glow-cyan': '0 0 15px -3px rgba(0, 240, 255, 0.3), 0 0 6px -2px rgba(0, 240, 255, 0.2)',
-        'glow-blue': '0 0 15px -3px rgba(59, 130, 246, 0.3), 0 0 6px -2px rgba(59, 130, 246, 0.2)',
-        'glow-emerald': '0 0 15px -3px rgba(16, 185, 129, 0.3)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+        'card': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+        'card-hover': '0 4px 12px -2px rgba(37, 99, 235, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+        'blue-sm': '0 0 12px -2px rgba(37, 99, 235, 0.25)',
       },
       backgroundImage: {
-        'grid-pattern': "radial-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 0)",
-        'circuit-pattern': "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+        'grid-pattern': "radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 0)",
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'dash': 'dash 20s linear infinite',
-      },
-      keyframes: {
-        dash: {
-          to: {
-            strokeDashoffset: '-1000',
-          },
-        },
       },
     },
   },
