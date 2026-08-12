@@ -10,6 +10,10 @@ export default function LayerControls({
   setShowCongestion,
   cameraPreset = 'ISOMETRIC',
   setCameraPreset,
+  selectedLayer = 'all',
+  setSelectedLayer,
+  explodedView = false,
+  setExplodedView,
   visibleLayers = { m1: true, m2: true, m3: true, via: true },
   setVisibleLayers,
   onResetView
@@ -28,11 +32,12 @@ export default function LayerControls({
     { id: 'SIDE', label: 'SIDE VIEW', icon: Layers }
   ];
 
-  const layersList = [
-    { key: 'm1', label: 'M1', color: 'bg-sky-50 text-sky-700 border-sky-300' },
-    { key: 'm2', label: 'M2', color: 'bg-indigo-50 text-indigo-700 border-indigo-300' },
-    { key: 'm3', label: 'M3', color: 'bg-teal-50 text-teal-700 border-teal-300' },
-    { key: 'via', label: 'VIA', color: 'bg-amber-50 text-amber-700 border-amber-300' }
+  const layerFocus = [
+    { key: 'all', label: 'ALL', color: 'bg-slate-100 text-slate-700 border-slate-300' },
+    { key: 'active', label: 'ACTIVE', color: 'bg-blue-100 text-blue-700 border-blue-300' },
+    { key: 'm1', label: 'M1', color: 'bg-cyan-100 text-cyan-700 border-cyan-300' },
+    { key: 'm2', label: 'M2', color: 'bg-teal-100 text-teal-700 border-teal-300' },
+    { key: 'm3', label: 'M3', color: 'bg-violet-100 text-violet-700 border-violet-300' }
   ];
 
   const toggleLayer = (key) => {
@@ -66,19 +71,19 @@ export default function LayerControls({
         })}
       </div>
 
-      {/* 2. Simplified 4-Layer Control Pills: [ M1 ] [ M2 ] [ M3 ] [ VIA ] */}
+      {/* 2. Layer Focus Selection */}
       <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200">
-        <span className="text-[10px] text-slate-500 font-bold px-1.5 uppercase">LAYERS:</span>
-        {layersList.map((l) => {
-          const isVisible = visibleLayers[l.key] !== false;
+        <span className="text-[10px] text-slate-500 font-bold px-1.5 uppercase">LAYER FOCUS:</span>
+        {layerFocus.map((l) => {
+          const isActive = selectedLayer === l.key;
           return (
             <button
               key={l.key}
-              onClick={() => toggleLayer(l.key)}
+              onClick={() => setSelectedLayer && setSelectedLayer(l.key)}
               className={`px-2.5 py-1 rounded text-xs font-extrabold border transition ${
-                isVisible
+                isActive
                   ? `${l.color} shadow-sm font-bold`
-                  : 'bg-white text-slate-400 border-slate-200 line-through opacity-60'
+                  : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-100'
               }`}
             >
               {l.label}
@@ -87,7 +92,22 @@ export default function LayerControls({
         })}
       </div>
 
-      {/* 3. Camera View Presets */}
+      {/* 3. Exploded View Toggle */}
+      <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200">
+        <button
+          onClick={() => setExplodedView && setExplodedView(!explodedView)}
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition ${
+            explodedView
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+          }`}
+        >
+          <Box className="w-3 h-3" />
+          <span>EXPLODED VIEW</span>
+        </button>
+      </div>
+
+      {/* 4. Camera View Presets */}
       <div className="flex items-center gap-1 bg-blue-50/60 p-1 rounded-lg border border-blue-200/60">
         <span className="text-[10px] text-blue-700 font-bold px-2 uppercase">CAMERA:</span>
         {presets.map((p) => {

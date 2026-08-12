@@ -39,6 +39,8 @@ export default function Home() {
   const [cameraPreset, setCameraPreset] = useState('ISOMETRIC');
   const [resetTrigger, setResetTrigger] = useState(0);
   const [visibleLayers, setVisibleLayers] = useState({ m1: true, m2: true, m3: true, via: true });
+  const [selectedLayer, setSelectedLayer] = useState('all');
+  const [explodedView, setExplodedView] = useState(false);
 
   return (
     <div className="space-y-6">
@@ -135,6 +137,10 @@ export default function Home() {
             setShowCongestion={setShowCongestion}
             cameraPreset={cameraPreset}
             setCameraPreset={setCameraPreset}
+            selectedLayer={selectedLayer}
+            setSelectedLayer={setSelectedLayer}
+            explodedView={explodedView}
+            setExplodedView={setExplodedView}
             visibleLayers={visibleLayers}
             setVisibleLayers={setVisibleLayers}
             onResetView={() => setResetTrigger((r) => r + 1)}
@@ -151,6 +157,8 @@ export default function Home() {
               cameraPreset={cameraPreset}
               resetTrigger={resetTrigger}
               visibleLayers={visibleLayers}
+              selectedLayer={selectedLayer}
+              explodedView={explodedView}
             />
           </div>
         </div>

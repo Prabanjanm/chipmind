@@ -48,6 +48,8 @@ export default function OpenRoad3DChipCanvas({
   cameraPreset = 'ISOMETRIC',
   resetTrigger = 0,
   visibleLayers = { m1: true, m2: true, m3: true, via: true },
+  selectedLayer = 'all',
+  explodedView = false,
   className = ''
 }) {
   return (
@@ -81,6 +83,8 @@ export default function OpenRoad3DChipCanvas({
           showCriticalPath={showCriticalPath}
           showCongestion={showCongestion}
           visibleLayers={visibleLayers}
+          selectedLayer={selectedLayer}
+          explodedView={explodedView}
         />
       </Canvas>
     </div>

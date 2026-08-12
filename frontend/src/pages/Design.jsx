@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { usePipeline } from '../context/PipelineContext';
 import RTLUpload from '../components/rtl/RTLUpload';
 import RTLViewer from '../components/rtl/RTLViewer';
+import RTLCopilot from '../components/ai/RTLCopilot';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import { Sparkles, Code2, Terminal, Cpu } from 'lucide-react';
@@ -103,6 +104,20 @@ export default function Design() {
           />
         </div>
       </div>
+
+      <RTLCopilot
+        onUseAsDesign={(generatedDesign) => {
+          setDesign((prev) => ({
+            ...prev,
+            code: generatedDesign.code,
+            filename: generatedDesign.filename,
+            moduleName: generatedDesign.moduleName,
+            filetype: generatedDesign.filetype,
+            filesize: generatedDesign.filesize,
+            linesOfCode: generatedDesign.linesOfCode,
+          }));
+        }}
+      />
     </div>
   );
 }

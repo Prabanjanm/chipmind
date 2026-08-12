@@ -10,7 +10,9 @@ export default function ChipComparisonView({
   viewMode,
   showCriticalPath,
   showCongestion,
-  cameraPreset
+  cameraPreset,
+  selectedLayer = 'all',
+  explodedView = false
 }) {
   return (
     <div className="space-y-4">
@@ -44,6 +46,8 @@ export default function ChipComparisonView({
               showCriticalPath={showCriticalPath}
               showCongestion={showCongestion}
               cameraPreset={cameraPreset}
+              selectedLayer={selectedLayer}
+              explodedView={explodedView}
             />
           </div>
         </div>
@@ -67,6 +71,8 @@ export default function ChipComparisonView({
               showCriticalPath={showCriticalPath}
               showCongestion={showCongestion}
               cameraPreset={cameraPreset}
+              selectedLayer={selectedLayer}
+              explodedView={explodedView}
             />
           </div>
         </div>

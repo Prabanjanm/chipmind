@@ -1,1 +1,5 @@
 .env
+.env.local
+distfrontend/dist/
+frontend/.env
+frontend/.env.local

@@ -10,25 +10,57 @@ export default function OpenRoad3DChipScene({
   viewMode = 'normal', // 'normal' | 'timing' | 'congestion' | 'area' | 'routing'
   showCriticalPath = true,
   showCongestion = false,
-  visibleLayers = { m1: true, m2: true, m3: true, via: true }
+  visibleLayers = { m1: true, m2: true, m3: true, via: true },
+  selectedLayer = 'all',
+  explodedView = false
 }) {
   const pulseRef = useRef();
-  const [lodLevel, setLodLevel] = useState('close'); // 'far' | 'medium' | 'close'
+  const [lodLevel, setLodLevel] = useState('close'); // 'far' | 'medium' | 'close' | 'veryClose'
 
   // Map 0-100 um DEF coordinates to 3D Scene coordinates (-50 to +50)
   const to3D = (x, y) => [x - 50, y - 50];
 
+  const explodedOffset = explodedView ? 1.3 : 0.08;
+  const focusMap = {
+    active: selectedLayer === 'all' || selectedLayer === 'active',
+    m1: selectedLayer === 'all' || selectedLayer === 'm1',
+    m2: selectedLayer === 'all' || selectedLayer === 'm2',
+    m3: selectedLayer === 'all' || selectedLayer === 'm3'
+  };
+
+  const getLayerOpacity = (key) => (selectedLayer === 'all' || focusMap[key] ? 1.0 : 0.18);
+  const getEmissiveIntensity = (key) => (selectedLayer === key ? 1.4 : 0.0);
+
   // Dynamic Camera Distance listener to trigger Level of Detail (LOD)
   useFrame(({ camera }) => {
     const dist = camera.position.length();
-    if (dist > 130 && lodLevel !== 'far') {
+    if (dist > 150 && lodLevel !== 'far') {
       setLodLevel('far');
-    } else if (dist <= 130 && dist > 75 && lodLevel !== 'medium') {
+    } else if (dist <= 150 && dist > 95 && lodLevel !== 'medium') {
       setLodLevel('medium');
-    } else if (dist <= 75 && lodLevel !== 'close') {
+    } else if (dist <= 95 && dist > 45 && lodLevel !== 'close') {
       setLodLevel('close');
+    } else if (dist <= 45 && lodLevel !== 'veryClose') {
+      setLodLevel('veryClose');
     }
   });
+
+  const mainRouting = useMemo(() => [
+    { id: 'primary_m1', layerKey: 'm1', layer: 'Metal 1', x1: 10, y1: 28, x2: 90, y2: 28, elevation: 1.8, color: '#22d3ee', width: 1.6 },
+    { id: 'primary_m2', layerKey: 'm2', layer: 'Metal 2', x1: 32, y1: 10, x2: 32, y2: 90, elevation: 3.6, color: '#0ea5e9', width: 1.6 },
+    { id: 'primary_m3', layerKey: 'm3', layer: 'Metal 3', x1: 18, y1: 18, x2: 82, y2: 18, elevation: 5.4, color: '#7c3aed', width: 1.6 }
+  ], []);
+
+  const standardCellRegions = useMemo(() => [
+    { id: 'std_region_core', x: 50, y: 50, w: 68, h: 68, color: '#1e293b', opacity: 0.16 },
+    { id: 'std_region_north', x: 50, y: 25, w: 34, h: 24, color: '#0f172a', opacity: 0.15 }
+  ], []);
+
+  const rowLines = useMemo(() => Array.from({ length: 20 }, (_, r) => ({
+    id: `row_${r}`,
+    y: 10 + r * 4.0,
+    elevation: 0.24
+  })), []);
 
   // Hard macros 3D dataset (Richer semiconductor engineering palette)
   const macros = useMemo(() => [
@@ -323,21 +355,78 @@ export default function OpenRoad3DChipScene({
         );
       })}
 
-      {/* 4. 3D Standard Cell Placement Rows (Rendered in Medium & Close LOD) */}
-      {lodLevel !== 'far' &&
+      {/* 4. Standard Cell Region Overlays for Far & Medium LOD */}
+      {lodLevel === 'far' && standardCellRegions.map((region) => {
+        const [posX, posZ] = to3D(region.x, region.y);
+        return (
+          <mesh key={region.id} position={[posX, region.elevation, posZ]}>
+            <boxGeometry args={[region.w, 0.2, region.h]} />
+            <meshStandardMaterial color={region.color} transparent opacity={region.opacity} />
+          </mesh>
+        );
+      })}
+
+      {/* 5. Row Guides visible in Medium and above */}
+      {(lodLevel === 'medium' || lodLevel === 'close' || lodLevel === 'veryClose') && rowLines.map((row) => {
+        const [rowX, rowZ] = to3D(50, row.y);
+        return (
+          <mesh key={row.id} position={[rowX, row.elevation, rowZ]}>
+            <boxGeometry args={[80, 0.08, 0.12]} />
+            <meshStandardMaterial color="#334155" transparent opacity={0.45} />
+          </mesh>
+        );
+      })}
+
+      {/* 6. High-level routing hints in Far LOD */}
+      {lodLevel === 'far' && mainRouting.map((route) => {
+        const [x13D, z13D] = to3D(route.x1, route.y1);
+        const [x23D, z23D] = to3D(route.x2, route.y2);
+        const midX = (x13D + x23D) / 2;
+        const midZ = (z13D + z23D) / 2;
+        const lenX = Math.abs(x23D - x13D) || 0.8;
+        const lenZ = Math.abs(z23D - z13D) || 0.8;
+
+        return (
+          <mesh key={route.id} position={[midX, route.elevation, midZ]}>
+            <boxGeometry args={[lenX, 0.75, lenZ]} />
+            <meshStandardMaterial color={route.color} transparent opacity={0.6} />
+          </mesh>
+        );
+      })}
+
+      {/* 7. 3D Standard Cell Placement Rows and Cells */}
+      {(lodLevel === 'medium' || lodLevel === 'close' || lodLevel === 'veryClose') &&
+        rowLines.map((row) => {
+          if (lodLevel === 'medium') {
+            const [rowX, rowZ] = to3D(50, row.y);
+            return (
+              <mesh key={`rowline-${row.id}`} position={[rowX, 0.18, rowZ]}>
+                <boxGeometry args={[80, 0.06, 0.12]} />
+                <meshStandardMaterial color="#334155" transparent opacity={0.35} />
+              </mesh>
+            );
+          }
+          return null;
+        })}
+
+      {(lodLevel === 'close' || lodLevel === 'veryClose') &&
         stdCells.map((c) => {
           const [posX, posZ] = to3D(c.defX + c.w / 2, c.defY + c.h / 2);
           const isSel = selectedModule?.id === c.id;
           const cellH = viewMode === 'area' ? 3.2 : c.height3d;
+          const cellLayerKey = c.layer.toLowerCase().replace('metal ', 'm');
+          const visible = selectedLayer === 'all' || selectedLayer === 'active' || selectedLayer === cellLayerKey;
+          const layerOpacity = getLayerOpacity('active');
 
           return (
             <mesh
               key={c.id}
-              position={[posX, cellH / 2 + 0.2, posZ]}
+              position={[posX, cellH / 2 + 0.2 + (explodedView ? 0.4 : 0), posZ]}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectModule && onSelectModule(c);
               }}
+              visible={visible}
             >
               <boxGeometry args={[c.w, cellH, c.h]} />
               <meshStandardMaterial
@@ -345,16 +434,16 @@ export default function OpenRoad3DChipScene({
                 roughness={0.3}
                 metalness={0.6}
                 transparent={true}
-                opacity={isSel ? 1.0 : 0.85}
+                opacity={isSel ? 1.0 : layerOpacity * 0.92}
               />
             </mesh>
           );
         })}
 
-      {/* 5. Stacked 3D Metal Routing Layers (Met1=1.8, Met2=3.6, Met3=5.4) */}
+      {/* 8. Stacked 3D Metal Routing Layers (Met1=1.8, Met2=3.6, Met3=5.4) */}
       {metalLayers.map((l) => {
         if (!visibleLayers[l.layerKey]) return null;
-        if (lodLevel === 'far') return null; // Only render wire tracks in medium & close LOD
+        if (lodLevel === 'far') return null; // Only render detailed wire tracks in medium, close, and very close LOD
 
         const [x13D, z13D] = to3D(l.x1, l.y1);
         const [x23D, z23D] = to3D(l.x2, l.y2);
@@ -363,13 +452,16 @@ export default function OpenRoad3DChipScene({
         const midZ = (z13D + z23D) / 2;
         const lenX = Math.abs(x23D - x13D) || 0.8;
         const lenZ = Math.abs(z23D - z13D) || 0.8;
+        const layerKey = l.layerKey;
+        const visible = selectedLayer === 'all' || selectedLayer === layerKey || selectedLayer === 'active';
+        const opacity = getLayerOpacity(layerKey) * (lodLevel === 'medium' ? 0.8 : 1.0);
 
         const isSel = selectedModule?.id === l.id;
 
         return (
           <mesh
             key={l.id}
-            position={[midX, l.elevation, midZ]}
+            position={[midX, l.elevation + (explodedOffset * (layerKey === 'm1' ? 0 : layerKey === 'm2' ? 1 : 2)), midZ]}
             onClick={(e) => {
               e.stopPropagation();
               onSelectModule && onSelectModule({
@@ -387,21 +479,24 @@ export default function OpenRoad3DChipScene({
                 congestion: l.congestion
               });
             }}
+            visible={visible}
           >
-            <boxGeometry args={[lenX, 0.4, lenZ]} />
+            <boxGeometry args={[lenX, lodLevel === 'medium' ? 0.45 : 0.32, lenZ]} />
             <meshStandardMaterial
               color={isSel ? '#ffffff' : l.color}
-              emissive={l.color}
-              emissiveIntensity={isSel ? 1.0 : 0.6}
+              emissive={isSel ? '#ffffff' : l.color}
+              emissiveIntensity={isSel ? 1.2 : getEmissiveIntensity(layerKey)}
               metalness={0.9}
-              roughness={0.1}
+              roughness={0.12}
+              transparent={true}
+              opacity={Math.max(0.18, opacity)}
             />
           </mesh>
         );
       })}
 
-      {/* 6. Vertical 3D Via Posts Connecting Metal Layers (Elevation Y = 1.8 -> 5.4) */}
-      {visibleLayers.via && lodLevel === 'close' &&
+      {/* 9. Vertical 3D Via Posts Connecting Metal Layers (Elevation Y = 1.8 -> 5.4) */}
+      {visibleLayers.via && lodLevel === 'veryClose' &&
         vias.map((v) => {
           const [vX, vZ] = to3D(v.x, v.y);
           const viaHeight = v.yTop - v.yBottom;
