@@ -4,7 +4,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-BASE_DIR = Path(__file__).resolve().parents[3]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     workload_root: str = "../workloads"
 
     max_optimization_iterations: int = 10
+    oss_cad_suite: str
+    liberty_file: str = str(
+    BASE_DIR
+    / "tech"
+    / "nangate45"
+    / "NangateOpenCellLibrary_typical.lib"
+)
 
     api_v1_prefix: str = "/api/v1"
 

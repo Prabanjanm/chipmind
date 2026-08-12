@@ -9,3 +9,5 @@ class AnalysisResponse(BaseModel):
     id: str
     design_id: str
     status: str
+    validation: dict | None = None
+    synthesis: dict | None = None

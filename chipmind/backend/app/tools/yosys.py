@@ -1,71 +1,102 @@
+import os
 from pathlib import Path
 
-from app.utils.subprocess import (
-    CommandResult,
-    run_command,
-)
+from app.tools.command_runner import run_command
 
 
 class YosysTool:
 
+    def __init__(self, oss_cad_suite: str):
+
+        self.root = Path(oss_cad_suite)
+
+        self.yosys = (
+            self.root
+            / "bin"
+            / "yosys.exe"
+        )
+
+        self.bin_dir = (
+            self.root / "bin"
+        )
+
+        self.lib_dir = (
+            self.root / "lib"
+        )
+
     async def synthesize(
         self,
-        rtl_file: Path,
+        rtl_file: str,
         top_module: str,
-        output_directory: Path,
-    ) -> CommandResult:
+        cwd: str | None = None,
+    ):
 
-        output_directory.mkdir(
-            parents=True,
-            exist_ok=True,
+        rtl = Path(rtl_file)
+
+        liberty = (
+            Path(__file__).resolve()
+            .parents[2]
+            / "tech"
+            / "nangate45"
+            / "NangateOpenCellLibrary_typical.lib"
         )
 
-        netlist = (
-            output_directory
-            / "netlist.v"
+        if not self.yosys.exists():
+            raise FileNotFoundError(
+                f"Yosys not found: {self.yosys}"
+            )
+
+        if not rtl.exists():
+            raise FileNotFoundError(
+                f"RTL file not found: {rtl}"
+            )
+
+        if not liberty.exists():
+            raise FileNotFoundError(
+                f"Liberty file not found: {liberty}"
+            )
+
+        # -----------------------------------------
+        # Windows / OSS CAD Suite environment
+        # -----------------------------------------
+
+        env = os.environ.copy()
+
+        env["YOSYSHQ_ROOT"] = str(
+            self.root
         )
 
-        json_output = (
-            output_directory
-            / "netlist.json"
+        env["PATH"] = (
+            str(self.bin_dir)
+            + os.pathsep
+            + str(self.lib_dir)
+            + os.pathsep
+            + env.get("PATH", "")
         )
 
-        script = f"""
-read_verilog {rtl_file}
-hierarchy -top {top_module}
-proc
-opt
-memory
-opt
-techmap
-opt
-abc
-clean
-stat
-write_verilog {netlist}
-write_json {json_output}
-"""
+        # -----------------------------------------
+        # Yosys synthesis + Nangate45 mapping
+        # -----------------------------------------
 
-        script_file = (
-            output_directory
-            / "synthesis.ys"
-        )
-
-        script_file.write_text(
-            script,
-            encoding="utf-8",
+        script = (
+            f'read_verilog "{rtl}"; '
+            f"hierarchy -top {top_module}; "
+            "proc; "
+            "opt; "
+            "techmap; "
+            "opt; "
+            f'abc -liberty "{liberty}"; '
+            "stat"
         )
 
         command = [
-            "yosys",
-            "-s",
-            str(script_file),
+            str(self.yosys),
+            "-p",
+            script,
         ]
 
         return await run_command(
             command,
-            timeout=300,
+            cwd=cwd,
+            env=env,
         )
-
-
-yosys_tool = YosysTool()

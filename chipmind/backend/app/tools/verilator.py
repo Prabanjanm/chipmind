@@ -1,32 +1,54 @@
 from pathlib import Path
 
-from app.utils.subprocess import (
-    CommandResult,
-    run_command,
-)
+from app.tools.command_runner import CommandResult, run_command
 
 
 class VerilatorTool:
 
+    def __init__(self, oss_cad_suite: str):
+        self.root = Path(oss_cad_suite)
+
+        self.executable = (
+            self.root / "bin" / "verilator_bin.exe"
+        )
+
+        self.verilator_root = (
+            self.root / "share" / "verilator"
+        )
+
+        self.include_dir = (
+            self.verilator_root / "include"
+        )
+
     async def lint(
         self,
-        rtl_file: Path,
-        top_module: str,
+        rtl_file: str,
+        cwd: str | None = None,
     ) -> CommandResult:
 
+        env = {
+            "YOSYSHQ_ROOT": str(self.root),
+            "VERILATOR_ROOT": str(self.verilator_root),
+            "PATH": (
+                f"{self.root / 'bin'};"
+                f"{self.root / 'lib'};"
+                f"{self.root / 'bin'};"
+                f"{self.root / 'lib'};"
+                + __import__("os").environ.get("PATH", "")
+            ),
+        }
+
         command = [
-            "verilator",
+            str(self.executable),
             "--lint-only",
             "-Wall",
-            "--top-module",
-            top_module,
-            str(rtl_file),
+            f"-I{self.include_dir}",
+            rtl_file,
         ]
 
         return await run_command(
-            command,
+            command=command,
+            cwd=cwd,
             timeout=120,
+            env=env,
         )
-
-
-verilator_tool = VerilatorTool()
